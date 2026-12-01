@@ -1125,7 +1125,10 @@
     t = false;
     var pb = page.getBoundingClientRect().bottom;
     // Abstand von der Unterkante der Ebene (der Papagei ragt unten aus dem Fenster) bis zur Unterkante des Inhalts
-    layers.forEach(function (l) { l.style.setProperty('--page-cut', Math.max(0, Math.ceil(l.getBoundingClientRect().bottom - pb)) + 'px'); });
+    layers.forEach(function (l) {
+      var v = Math.max(0, Math.ceil(l.getBoundingClientRect().bottom - pb));
+      if (l._cut !== v) { l._cut = v; l.style.setProperty('--page-cut', v + 'px'); }   // nur bei Änderung schreiben (spart Stil-Neuberechnung beim Scrollen)
+    });
   }
   function req() { if (!t) { t = true; requestAnimationFrame(upd); } }
   window.addEventListener('scroll', req, { passive: true });

@@ -1737,7 +1737,14 @@ html:has(.pick[open]){overflow:hidden}
 .tiles-std .process__body .fact__bullets li{margin:0}
 .tiles-std .process__body h3{font-size:1.18rem}
 
-/* Runde 13b: Ecken des Footers (Startseite). Hinter den Rundungen liegt der Seitenhintergrund (html). Auf der Startseite bekommt er denselben festen Verlauf
-   wie .page-glow, damit an den Ecken keine hellen Zwickel zu sehen sind. */
-html.is-scrolled:has(.page-glow){background:radial-gradient(85vw 120vh at 0 0,rgba(31,42,68,.62) 0%,rgba(31,42,68,calc(.62 * .78)) 35%,rgba(31,42,68,calc(.62 * .42)) 62%,rgba(31,42,68,calc(.62 * .14)) 84%,rgba(31,42,68,0) 100%) fixed,var(--bg)}
-@media (max-width:760px){html.is-scrolled:has(.page-glow){background:radial-gradient(140vw 90vh at 0 0,rgba(31,42,68,calc(.62 * .8)) 0%,rgba(31,42,68,calc(.62 * .35)) 55%,rgba(31,42,68,0) 100%) fixed,var(--bg)}}
+/* Runde 13b/13d: Ecken des Footers (Startseite). Hinter den Rundungen soll derselbe Verlauf liegen wie auf der Seite darüber.
+   Als feste, eigene Ebene auf Wurzelebene (unter dem Footer), NICHT als background-attachment:fixed am html –
+   das zwang den Browser bei jedem Scrollschritt zum Neuzeichnen der ganzen Fläche (Ruckeln, Runde 13d gemessen: 5× Rasteraufwand). */
+html:has(.page-glow)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .7s var(--ease-out);will-change:opacity;
+  background:radial-gradient(85vw 120vh at 0 0,rgba(31,42,68,.62) 0%,rgba(31,42,68,calc(.62 * .78)) 35%,rgba(31,42,68,calc(.62 * .42)) 62%,rgba(31,42,68,calc(.62 * .14)) 84%,rgba(31,42,68,0) 100%)}
+html.is-scrolled:has(.page-glow)::before{opacity:1}
+@media (max-width:760px){html:has(.page-glow)::before{background:radial-gradient(140vw 90vh at 0 0,rgba(31,42,68,calc(.62 * .8)) 0%,rgba(31,42,68,calc(.62 * .35)) 55%,rgba(31,42,68,0) 100%)}}
+
+/* Runde 13d: Oldtimer-Seitenkopf – beide Buttons nebeneinander; die Reihe darf über die Textspalte hinausragen (ab 640 px) */
+.page-hero__body>.page-hero__actions{max-width:none;flex-wrap:nowrap;width:max-content}
+@media (max-width:639px){.page-hero__body>.page-hero__actions{flex-wrap:wrap;width:auto}}
