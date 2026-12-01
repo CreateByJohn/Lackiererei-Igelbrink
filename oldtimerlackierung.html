@@ -8,14 +8,11 @@
 <meta name="description" content="Neuer Lack für den Alten &amp; den jungen Alten: Old- und Youngtimer Lackierung bei Lackiertechnik Igelbrink in 48249 Dülmen.">
 <link rel="canonical" href="https://lackiertechnik-igelbrink.de/oldtimerlackierung">
 <link rel="icon" type="image/png" href="assets/img/13-favicon.png">
-<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=202611271715">
-<link rel="stylesheet" href="css/base.css?v=202611271715">
-<link rel="stylesheet" href="css/components.css?v=202611271715">
-<link rel="stylesheet" href="css/effects.css?v=202611271715">
-<!-- Runde 9: Schriftwahl, nur zur Auswahl – nach der Entscheidung entfernen -->
-<link rel="stylesheet" href="css/font-wahl.css?v=202611271715">
-<script src="js/font-wahl.js?v=202611271715"></script>
+<link rel="preload" href="assets/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=202612010200">
+<link rel="stylesheet" href="css/base.css?v=202612010200">
+<link rel="stylesheet" href="css/components.css?v=202612010200">
+<link rel="stylesheet" href="css/effects.css?v=202612010200">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,12 +96,15 @@
   <!-- SEITENKOPF: Bild der Seite mit Verlauf, rutscht unter die Navigationspille (wie der Hero der Startseite) -->
   <section class="page-hero" aria-labelledby="seitenkopf-titel">
     <div class="page-hero__frame">
-      <picture class="page-hero__img"><source type="image/webp" srcset="assets/img/29-seitenkopf-oldtimer-800.webp 800w, assets/img/29-seitenkopf-oldtimer-1400.webp 1400w, assets/img/29-seitenkopf-oldtimer-2048.webp 2048w" sizes="100vw"><img src="assets/img/29-seitenkopf-oldtimer-800.jpg" srcset="assets/img/29-seitenkopf-oldtimer-800.jpg 800w, assets/img/29-seitenkopf-oldtimer-1400.jpg 1400w, assets/img/29-seitenkopf-oldtimer-2048.jpg 2048w" sizes="100vw" width="800" height="600" fetchpriority="high" decoding="async" alt=""></picture>
+      <picture class="page-hero__img page-hero__img--ferrari"><!-- Runde 13 (#71): neues Hero-Bild – Ferrari 250 GT Lusso fertig lackiert (vorher 29, weißer Rohbau) --><source type="image/webp" srcset="assets/img/36-projekt-ferrari-1200.webp 1200w, assets/img/36-projekt-ferrari-1400.webp 1400w, assets/img/36-projekt-ferrari-2339.webp 2339w" sizes="100vw"><img src="assets/img/36-projekt-ferrari-1200.jpg" srcset="assets/img/36-projekt-ferrari-1200.jpg 1200w, assets/img/36-projekt-ferrari-1400.jpg 1400w, assets/img/36-projekt-ferrari-2339.jpg 2339w" sizes="100vw" width="1200" height="750" fetchpriority="high" decoding="async" alt=""></picture>
       <div class="page-hero__body">
         <p class="eyebrow eyebrow--on-dark">Oldtimer-Restauration in Dülmen</p>
         <h1 id="seitenkopf-titel"><span class="h1-line">Neuer Lack für den Alten &amp; den jungen Alten</span></h1>
         <p class="page-hero__lead">Sie möchten Ihrem Old- oder Youngtimer mit einer neuen Lackierung wieder seinen alten Glanz zurückgeben? Da können wir Ihnen weiterhelfen!<br>Old- oder Youngtimer bedürfen in der Regel einer Sonderbehandlung, welche passendes Fachwissen, ein gutes Netzwerk und ausreichend Erfahrung erfordert.<br>Wir von Lackiertechnik Igelbrink in 48249 Dülmen weisen diese Qualifikationen auf und können Ihnen deswegen hochwertige Lackierungen für Ihre Fahrzeuge anbieten.</p>
-        <button class="btn" type="button" data-open-contact aria-haspopup="dialog" aria-controls="kontaktformular">Online-Termin</button>
+        <div class="page-hero__actions"><!-- Runde 13 (#61): „Fertige Projekte ansehen“ aus dem Arbeitsablauf hierher verschoben -->
+          <button class="btn" type="button" data-open-contact aria-haspopup="dialog" aria-controls="kontaktformular">Online-Termin</button>
+          <a class="btn btn--glass" href="projekte.html">Fertige Projekte ansehen</a>
+        </div>
       </div>
       <a class="scroll-hint" href="#inhalt"><span class="scroll-hint__mouse" aria-hidden="true"></span><span>Scrollen<span class="visually-hidden"> zum Inhalt</span></span></a>
     </div>
@@ -135,19 +135,31 @@
       <p class="eyebrow">Ablauf</p>
       <h2 id="arbeitsablauf-titel">Der Arbeitsablauf</h2>
     </div>
-    <ol class="flow">
+    <!-- Runde 13 (#71): Arbeitsablauf als Prozesskette – Kacheln untereinander, Pfeile dazwischen (.flow--chain). Später: ein Foto je Schritt (keine Priorität) -->
+    <ol class="flow flow--chain">
       <li><h3 class="flow__title">Vorbereitung</h3><p>Damit das Auto lackiert werden kann, muss zunächst der Untergrund vorbereitet werden. Dazu werden Lackreste und Verunreinigungen von der Karosserie entfernt. Auch Rost ist bei vielen Old- &amp; Youngtimern ein Problem, dieser muss komplett entfernt und eventuelle Karosseriearbeiten müssen zuvor erledigt werden. Das Entfernen von Lackresten, Rost und Verunreinigungen wird in der Regel durch Strahlen oder Schleifen durchgeführt.</p></li>
       <li><h3 class="flow__title">Spachteln</h3><p>Bei Old- &amp; Youngtimern ist das Spachteln eine besondere Herausforderung, die Karosserie muss dabei nämlich ihre originale und detailgetreue Form behalten. Diese Herausforderungen weiß unser Team jedoch zu meistern!</p></li>
       <li><h3 class="flow__title">Füller</h3><p>Wenn durch das Spachteln eine ebene Fläche geschaffen wurde, kann der Füller aufgetragen werden. Er gleicht minimale Unebenheiten aus, indem er jegliche Poren füllt. Er schützt das Auto außerdem vor Korrosion und sorgt für eine optimale Haftung der Lackierung.</p></li>
       <li><h3 class="flow__title">Lackierung</h3><p>Nach dem Füller wird der Lack aufgetragen. Hierbei wird nur hochwertiger Lack im gewünschten Farbton genutzt. Durch die fachgerechte Auftragung des Lacks bekommt der Oldtimer seine historische Optik zurück.</p></li>
       <li><h3 class="flow__title">Klarlack</h3><p>Bei einer Old- oder Youngtimerlackierungen wird häufig kein Klarlack lackiert. Das hat den Grund, dass zu den Zeiten der ursprünglichen Lackierung von Old- &amp; Youngtimern noch kein Klarlack verwendet wurde. Somit wird mit der einfachen Lackierung eine höhere Originalgetreue erreicht. Doch nicht jeder Old- oder Youngtimerbesitzer wünscht einen so weitgehenden Originalzustand, weswegen von uns natürlich auch Lackierungen mit Klarlack sowie andere Lackierungen Ihrer Wahl durchgeführt werden.</p></li>
     </ol>
-    <!-- Runde 10: Projekte sind aus der Navigation raus und hängen jetzt hier (projekte.html bleibt als Unterseite) -->
-    <div class="process__cta">
-      <a class="btn" href="projekte.html">Fertige Projekte ansehen</a>
-    </div>
   </section>
 
+  <!-- Runde 13 (#67): Marko-Kommentar am Seitenende, spezifisch zum Thema der Seite (Aufbau wie fahrzeuglackierung.html) -->
+  <section class="zone" aria-labelledby="marko-titel">
+    <div class="mbanner">
+      <div class="mbanner__bg" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/142-hero-lackierkabine-karosse-800.webp 800w, assets/img/142-hero-lackierkabine-karosse-1200.webp 1200w, assets/img/142-hero-lackierkabine-karosse-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 1200px"><img src="assets/img/142-hero-lackierkabine-karosse-800.jpg" srcset="assets/img/142-hero-lackierkabine-karosse-800.jpg 800w, assets/img/142-hero-lackierkabine-karosse-1200.jpg 1200w, assets/img/142-hero-lackierkabine-karosse-1600.jpg 1600w" sizes="(max-width: 980px) 100vw, 1200px" width="800" height="534" loading="lazy" decoding="async" alt=""></picture></div>
+      <div class="mbanner__body">
+        <p class="eyebrow">Der Experte kommentiert<!-- OFFEN: Bezeichnung entscheiden Esther und Marko (Kundenaufgabe #82), z. B. „Beratung mit Marko“ oder „Kommentar vom Global Trainer Iggy“ --></p>
+        <h2 id="marko-titel">Marko Igelbrink</h2>
+        <!-- OFFEN: Kommentar zur Oldtimer-Restauration liefern Esther/Marko -->
+        <p class="mbanner__quote mbanner__quote--todo">Kommentar von Marko folgt.</p>
+        <ul class="mbanner__facts"><li>Fahrzeuglackierermeister</li><li>Anwendungstechniker / Global Trainer</li><li>Inhaber seit 2022</li></ul>
+        <div><button class="btn" type="button" data-open-contact data-anliegen="classic" aria-haspopup="dialog" aria-controls="kontaktformular">Beratung mit Marko</button></div>
+      </div>
+      <div class="mbanner__pic mbanner__pic--cut"><picture><source type="image/webp" srcset="assets/img/161-marko-freigestellt-800.webp"><img src="assets/img/161-marko-freigestellt-800.png" width="800" height="800" loading="lazy" decoding="async" alt="Marko Igelbrink, Fahrzeuglackierermeister, Anwendungstechniker und Global Trainer"></picture></div>
+    </div>
+  </section>
   <nav class="pnav" aria-label="Weitere Leistungen">
     <a class="pnav__back" href="service.html">Alle Leistungen</a>
     <div class="pnav__cards">
@@ -168,8 +180,8 @@
 <aside class="infobar" aria-label="Kurzinfo">
   <p class="infobar__item infobar__status" data-open-status hidden><span class="ft-status__dot" aria-hidden="true"></span><span data-open-text></span></p>
   <a class="infobar__item" href="tel:+4925947843823" aria-label="Anrufen: 02594 7843823"><svg aria-hidden="true"><use href="#i-tel"/></svg><span class="infobar__long">02594 7843823</span><span class="infobar__short">Anrufen</span></a>
-  <!-- WhatsApp: Nummer folgt vom Kunden, dann hidden entfernen -->
-  <a class="infobar__item infobar__wa" href="https://wa.me/&lt;NUMMER&gt;" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  <!-- Runde 13 (#59): WhatsApp sichtbar. Nummer zentral in js/main.js (WA_NUMMER) eintragen, solange leer: Hinweis „Nummer folgt“ -->
+  <a class="infobar__item infobar__wa" href="#whatsapp" data-wa target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
   <button class="infobar__item infobar__termin" type="button" data-open-contact aria-haspopup="dialog" aria-controls="kontaktformular"><svg aria-hidden="true"><use href="#i-kalender"/></svg><span>Online-Termin</span></button>
   <a class="infobar__item infobar__adr" href="https://www.google.com/maps/dir/?api=1&amp;destination=Telgenkamp+31,+48249+D%C3%BClmen" target="_blank" rel="noopener" aria-label="Route planen: Telgenkamp 31, Dülmen"><svg aria-hidden="true"><use href="#i-pin"/></svg><span class="infobar__long">Telgenkamp 31, Dülmen</span><span class="infobar__short">Route</span></a>
   </div>
@@ -376,6 +388,6 @@
 <!-- /DIALOG -->
 
 
-<script src="js/main.js?v=202611271715" defer></script>
+<script src="js/main.js?v=202612010200" defer></script>
 </body>
 </html>

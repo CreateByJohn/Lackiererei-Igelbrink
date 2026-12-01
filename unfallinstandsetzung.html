@@ -8,14 +8,11 @@
 <meta name="description" content="Unfallinstandsetzung bei Lackiertechnik Igelbrink in Dülmen: Full-Service von der Schadenmeldung bis zur fertigen Reparatur, inklusive kompletter Versicherungsabwicklung und Hol- und Bringservice.">
 <link rel="canonical" href="https://lackiertechnik-igelbrink.de/unfallinstandsetzung">
 <link rel="icon" type="image/png" href="assets/img/13-favicon.png">
-<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=202611271715">
-<link rel="stylesheet" href="css/base.css?v=202611271715">
-<link rel="stylesheet" href="css/components.css?v=202611271715">
-<link rel="stylesheet" href="css/effects.css?v=202611271715">
-<!-- Runde 9: Schriftwahl, nur zur Auswahl – nach der Entscheidung entfernen -->
-<link rel="stylesheet" href="css/font-wahl.css?v=202611271715">
-<script src="js/font-wahl.js?v=202611271715"></script>
+<link rel="preload" href="assets/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=202612010200">
+<link rel="stylesheet" href="css/base.css?v=202612010200">
+<link rel="stylesheet" href="css/components.css?v=202612010200">
+<link rel="stylesheet" href="css/effects.css?v=202612010200">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -123,7 +120,8 @@
        Hol- und Bringservice in Dülmen und Umgebung, Ersatzwagen) stehen als Stichpunkte in Schritt 1 – wichtig für die Suche nach „Unfallinstandsetzung Dülmen“. -->
 
   <!-- 1 EINSTIEG -->
-  <section class="zone zone--first" id="was-ist" aria-labelledby="was-ist-title">
+  <!-- Runde 13 (#66): Kacheln dieser Seite auf die Standardgröße (DESIGN.md „Kacheln“), mehr Abstand links/rechts, Texte zentriert (.page--tiles-std) -->
+  <section class="zone zone--first tiles-std" id="was-ist" aria-labelledby="was-ist-title">
     <div class="sec-head">
       <div class="sec-head__divider" aria-hidden="true"><span class="sec-head__ico"><svg viewBox="0 0 24 24"><use href="#i-frage"/></svg></span></div>
       <p class="eyebrow">Kurz erklärt</p>
@@ -137,7 +135,7 @@
   </section>
 
   <!-- 2 ABLAUF: Komponente .process (wie Startseite), hier drei Karten (.process--3). „Schaden melden“ öffnet das Formular mit vorausgewähltem Anliegen. -->
-  <section class="zone" id="versicherungsschaden" aria-labelledby="versicherungsschaden-title">
+  <section class="zone tiles-std" id="versicherungsschaden" aria-labelledby="versicherungsschaden-title">
     <div class="sec-head">
       <div class="sec-head__divider" aria-hidden="true"><span class="sec-head__ico"><svg viewBox="0 0 24 24"><use href="#i-schild"/></svg></span></div>
       <p class="eyebrow">Ablauf</p>
@@ -182,21 +180,18 @@
       <p class="eyebrow">Unsere Erfahrung</p>
       <h2 id="erfahrung-title">Der Lack entscheidet, ob man den Unfall noch sieht</h2>
     </div>
-    <div class="split">
+    <div>
       <div class="prose prose--plain">
         <p>Am Ende jeder Unfallinstandsetzung steht die Lackierung – und genau hier liegen unsere Wurzeln. Wir sind Lackiertechnik Igelbrink: ein DEKRA-zertifizierter Karosserie- und Lackierfachbetrieb mit eigener Lackierkabine und Glasurit-Lacksystemen.</p>
         <p>Den Farbton Ihres Fahrzeugs ermitteln wir per Farbmessung und mischen ihn passend zur Originalfarbe an. Die Erfahrung aus anspruchsvollen Old- und Youngtimer-Lackierungen kommt jeder Reparatur zugute: Die neue Lackierung soll sich nahtlos in das Fahrzeug einfügen.</p>
         <p><a class="text-link" href="fahrzeuglackierung.html">Hier geht’s zur Fahrzeuglackierung</a></p>
       </div>
-      <figure class="ph-person">
-        <span class="ph-person__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-team"/></svg></span>
-        <figcaption><strong>Iggy</strong><span>Foto und Vorstellung folgen</span></figcaption>
-      </figure>
+      <!-- Runde 13 (#67): Platzhalter „Iggy“ entfernt – Marko steht jetzt im Banner am Seitenende -->
     </div>
   </section>
 
   <!-- 4 KUNDENGRUPPEN (wie Über uns „Für wen wir arbeiten“, hier mit Bezug zum Unfall). OFFEN: Text Autohäuser vom Kunden bestätigen lassen -->
-  <section class="zone" id="kunden" aria-labelledby="kunden-title">
+  <section class="zone tiles-std" id="kunden" aria-labelledby="kunden-title">
     <div class="sec-head">
       <div class="sec-head__divider" aria-hidden="true"><span class="sec-head__ico"><svg viewBox="0 0 24 24"><use href="#i-auto"/></svg></span></div>
       <p class="eyebrow">Kunden</p>
@@ -222,6 +217,21 @@
     </div>
   </section>
 
+  <!-- Runde 13 (#67): Marko-Kommentar am Seitenende, spezifisch zum Thema der Seite (Aufbau wie fahrzeuglackierung.html) -->
+  <section class="zone" aria-labelledby="marko-titel">
+    <div class="mbanner">
+      <div class="mbanner__bg" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/142-hero-lackierkabine-karosse-800.webp 800w, assets/img/142-hero-lackierkabine-karosse-1200.webp 1200w, assets/img/142-hero-lackierkabine-karosse-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 1200px"><img src="assets/img/142-hero-lackierkabine-karosse-800.jpg" srcset="assets/img/142-hero-lackierkabine-karosse-800.jpg 800w, assets/img/142-hero-lackierkabine-karosse-1200.jpg 1200w, assets/img/142-hero-lackierkabine-karosse-1600.jpg 1600w" sizes="(max-width: 980px) 100vw, 1200px" width="800" height="534" loading="lazy" decoding="async" alt=""></picture></div>
+      <div class="mbanner__body">
+        <p class="eyebrow">Der Experte kommentiert<!-- OFFEN: Bezeichnung entscheiden Esther und Marko (Kundenaufgabe #82), z. B. „Beratung mit Marko“ oder „Kommentar vom Global Trainer Iggy“ --></p>
+        <h2 id="marko-titel">Marko Igelbrink</h2>
+        <!-- Satz aus der Sektion „Unsere Erfahrung“ – Vorlage für alle Kommentare (#67) -->
+        <p class="mbanner__quote">„Der Lack entscheidet, ob man den Unfall noch sieht.“</p>
+        <ul class="mbanner__facts"><li>Fahrzeuglackierermeister</li><li>Anwendungstechniker / Global Trainer</li><li>Inhaber seit 2022</li></ul>
+        <div><button class="btn" type="button" data-open-contact data-anliegen="unfall" aria-haspopup="dialog" aria-controls="kontaktformular">Beratung mit Marko</button></div>
+      </div>
+      <div class="mbanner__pic mbanner__pic--cut"><picture><source type="image/webp" srcset="assets/img/161-marko-freigestellt-800.webp"><img src="assets/img/161-marko-freigestellt-800.png" width="800" height="800" loading="lazy" decoding="async" alt="Marko Igelbrink, Fahrzeuglackierermeister, Anwendungstechniker und Global Trainer"></picture></div>
+    </div>
+  </section>
   <nav class="pnav" aria-label="Weitere Leistungen">
     <a class="pnav__back" href="service.html">Alle Leistungen</a>
     <div class="pnav__cards">
@@ -242,8 +252,8 @@
 <aside class="infobar" aria-label="Kurzinfo">
   <p class="infobar__item infobar__status" data-open-status hidden><span class="ft-status__dot" aria-hidden="true"></span><span data-open-text></span></p>
   <a class="infobar__item" href="tel:+4925947843823" aria-label="Anrufen: 02594 7843823"><svg aria-hidden="true"><use href="#i-tel"/></svg><span class="infobar__long">02594 7843823</span><span class="infobar__short">Anrufen</span></a>
-  <!-- WhatsApp: Nummer folgt vom Kunden, dann hidden entfernen -->
-  <a class="infobar__item infobar__wa" href="https://wa.me/&lt;NUMMER&gt;" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  <!-- Runde 13 (#59): WhatsApp sichtbar. Nummer zentral in js/main.js (WA_NUMMER) eintragen, solange leer: Hinweis „Nummer folgt“ -->
+  <a class="infobar__item infobar__wa" href="#whatsapp" data-wa target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
   <button class="infobar__item infobar__termin" type="button" data-open-contact aria-haspopup="dialog" aria-controls="kontaktformular"><svg aria-hidden="true"><use href="#i-kalender"/></svg><span>Online-Termin</span></button>
   <a class="infobar__item infobar__adr" href="https://www.google.com/maps/dir/?api=1&amp;destination=Telgenkamp+31,+48249+D%C3%BClmen" target="_blank" rel="noopener" aria-label="Route planen: Telgenkamp 31, Dülmen"><svg aria-hidden="true"><use href="#i-pin"/></svg><span class="infobar__long">Telgenkamp 31, Dülmen</span><span class="infobar__short">Route</span></a>
   </div>
@@ -450,6 +460,6 @@
 <!-- /DIALOG -->
 
 
-<script src="js/main.js?v=202611271715" defer></script>
+<script src="js/main.js?v=202612010200" defer></script>
 </body>
 </html>

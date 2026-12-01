@@ -431,7 +431,9 @@
 // Ein requestAnimationFrame-Loop läuft nur, solange sich etwas bewegt; gerechnet wird nur für Rahmen im Fenster (IntersectionObserver).
 // Ausgegeben wird --py, das CSS setzt es als transform: translate3d(). Aus bei reduzierter Bewegung.
 (function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Runde 13 (#62): Bei „Bewegung reduzieren“ (macOS/iOS-Bedienungshilfen, Windows „Animationseffekte“ aus) lief bisher gar kein Parallax –
+  // wahrscheinlichste Ursache, dass der Effekt im Meeting in Chrome/Comet fehlte. Jetzt läuft er dort mit halber Stärke statt gar nicht.
+  var SOFT = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.5 : 1;
   var FRAME = '.hero__frame, .page-hero__frame, .career, .band, .mbanner, .know__media';
   var HEAD = '.hero__frame, .page-hero__frame, .career--head';
   var items = [];
@@ -439,7 +441,7 @@
     var frame = el.closest(FRAME);
     if (!frame) return;
     var head = frame.matches(HEAD);
-    items.push({ el: el, frame: frame, head: head, speed: head ? 0.2 : 0.1, cur: 0, on: false });
+    items.push({ el: el, frame: frame, head: head, speed: (head ? 0.2 : 0.1) * SOFT, cur: 0, on: false });
   });
   // Runde 10: auch alle übrigen Bildkacheln im Inhalt (Karten, Prozess, Collage, Projekt- und Ablaufbilder, Einzelbilder).
   // Das Bild wird leicht vergrößert (CSS: scale --px-scale), der Überstand ist der Spielraum; verschoben wird über die
@@ -450,7 +452,7 @@
     var el = frame.querySelector('img');
     if (!el) return;
     el.classList.add('px-img');
-    items.push({ el: el, frame: frame, head: false, scaled: true, speed: 0.08, cur: 0, on: false });
+    items.push({ el: el, frame: frame, head: false, scaled: true, speed: 0.08 * SOFT, cur: 0, on: false });
   });
   if (!items.length) return;
   var running = false;
@@ -502,7 +504,16 @@
 // Bei „Bewegung reduzieren“ und ohne JS bleibt alles stehen (.reveal ohne .is-on).
 (function () {
   var lists = document.querySelectorAll('.reveal');
-  if (!lists.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!lists.length) return;
+  // Runde 13 (#62): bei „Bewegung reduzieren“ statt gar nichts ein ruhiges Einblenden (ohne 3D-Drehung)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lists.forEach(function (list) { list.classList.add('is-fade'); });
+    var fio = 'IntersectionObserver' in window && new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); fio.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.reveal__item').forEach(function (el) { if (fio) fio.observe(el); else el.classList.add('is-in'); });
+    return;
+  }
   var seed = 7;
   function rnd(min, max) { seed = (seed * 16807) % 2147483647; return min + (seed / 2147483647) * (max - min); }
   var items = [];
@@ -1076,4 +1087,29 @@
   pull();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(pull);
   window.addEventListener('resize', pull);
+})();
+
+/* Runde 13 (#59): WhatsApp-Links. Nummer international ohne + und Leerzeichen eintragen (z. B. 4917612345678) – Nummer vorher von Ali bestätigen lassen.
+   Solange leer: Link öffnet nichts, sondern zeigt kurz „Nummer folgt“. */
+(function () {
+  var WA_NUMMER = '';
+  var WA_TEXT = 'Hallo Lackiertechnik Igelbrink, ich habe eine Frage zu meinem Fahrzeug:';
+  document.querySelectorAll('[data-wa]').forEach(function (a) {
+    if (WA_NUMMER) { a.href = 'https://wa.me/' + WA_NUMMER + '?text=' + encodeURIComponent(WA_TEXT); return; }
+    a.removeAttribute('target');
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      a.classList.add('wa-pending');
+      clearTimeout(a._waT); a._waT = setTimeout(function () { a.classList.remove('wa-pending'); }, 1800);
+    });
+  });
+})();
+
+/* Runde 13 (#60): Zertifikate nur zum Ansehen – kein Rechtsklick „Bild speichern unter“, kein Ziehen auf den Desktop
+   (Karussell auf Startseite und Über uns, Zertifikat-Karten, Lightbox). Hinweis: Ein Screenshot lässt sich technisch nie verhindern. */
+(function () {
+  var SEL = '#zertifikate, .mq-item, .cert, .lightbox';
+  function locked(t) { return t && t.closest && t.closest(SEL); }
+  document.addEventListener('contextmenu', function (e) { if (locked(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (locked(e.target)) e.preventDefault(); });
 })();
