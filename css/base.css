@@ -14,9 +14,9 @@ html:not(.has-sbar){scrollbar-width:thin;scrollbar-color:var(--scrollbar-thumb) 
 .sbar{position:fixed;top:4px;right:3px;bottom:4px;z-index:90;width:12px;opacity:0;transition:opacity .4s var(--ease-out);pointer-events:none}
 .sbar.is-on,.sbar:hover,.sbar.is-drag{opacity:1;transition-duration:.15s}
 .sbar.is-on{pointer-events:auto}
-.sbar__thumb{position:absolute;top:0;right:2px;width:5px;min-height:40px;border-radius:6px;background:var(--scrollbar-thumb-hover);
-  box-shadow:0 0 0 1px rgba(255,255,255,.55);cursor:grab;transition:width .15s var(--ease-out),background-color .15s}
-.sbar:hover .sbar__thumb,.sbar.is-drag .sbar__thumb{width:8px;background:rgba(31,42,68,.6)}
+.sbar__thumb{position:absolute;top:0;right:2px;width:3px;min-height:40px;border-radius:6px;background:rgba(31,42,68,.16);   /* Runde 13: viel dezenter (vorher 5 px, .42, weißer Rand .55) */
+  box-shadow:0 0 0 1px rgba(255,255,255,.12);cursor:grab;transition:width .15s var(--ease-out),background-color .15s}
+.sbar:hover .sbar__thumb,.sbar.is-drag .sbar__thumb{width:5px;background:rgba(31,42,68,.3)}
 .sbar.is-drag .sbar__thumb{cursor:grabbing}
 html.sbar-drag{user-select:none;-webkit-user-select:none}
 @media (prefers-reduced-motion:reduce){.sbar,.sbar__thumb{transition:none}}
@@ -43,7 +43,8 @@ section{padding-block:var(--section-gap)}
 
 /* Seiteninhalt liegt über dem Footer, damit dieser beim Scrollen freigelegt werden kann.
    Der Wrapper reicht bis an den Fensterrand, damit der Footer nicht in den Seitenrändern durchscheint. */
-.page{position:relative;z-index:1;background:var(--bg);margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);padding-bottom:var(--section-gap)}
+.page{position:relative;z-index:1;background:var(--bg);margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);padding-bottom:var(--section-gap);
+  clip-path:inset(0)}   /* Runde 13: schneidet die festen Ebenen (Papagei, .page-glow) an der Kante ab, damit sie nicht über dem aufgedeckten Footer liegen */
 
 /* Abstands-Helfer */
 .pt-0{padding-top:0}

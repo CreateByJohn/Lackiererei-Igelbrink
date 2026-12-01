@@ -1614,3 +1614,6 @@ html:has(.pick[open]){overflow:hidden}
 .ab2__person:nth-child(2){translate:none;height:100%}
 .ab2__band{justify-self:stretch;margin-top:0}
 .ab2__band li,.ab2__band li:first-child,.ab2__band li:nth-child(3){justify-items:center;text-align:center;padding-inline:16px}
+
+/* Runde 13: Unfallinstandsetzung „Was ist …?“ als zwei Kacheln (.facts--intro), Fließtext etwas größer als in den übrigen Kacheln */
+.facts--intro .fact>span:not([class]){font-size:1.05rem;line-height:1.65}

@@ -267,8 +267,8 @@
 
   /* Runde 7 */
   --scrollbar-w:8px;                        /* dezente Scrollbar (base.css) */
-  --scrollbar-thumb:rgba(31,42,68,.22);     /* Daumen in Navy, halbtransparent */
-  --scrollbar-thumb-hover:rgba(31,42,68,.42);
+  --scrollbar-thumb:rgba(31,42,68,.12);     /* Daumen in Navy, halbtransparent */
+  --scrollbar-thumb-hover:rgba(31,42,68,.24);
   --scrollbar-track:transparent;
   --hero-pad-l:calc((100vw - var(--sbw) - var(--wrap-wide)) / 2);   /* Kopf-Text (Startseite und Seitenköpfe): linke Kante = Inhaltskante (Runde 7b, vorher clamp(20px,5.5vw,96px)) */
   --hero-pad-r:clamp(20px,4vw,64px);

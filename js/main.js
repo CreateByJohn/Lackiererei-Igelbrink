@@ -126,7 +126,7 @@
   function show() {
     bar.classList.add('is-on');
     clearTimeout(hideT);
-    hideT = setTimeout(function () { if (!drag) bar.classList.remove('is-on'); }, 1200);
+    hideT = setTimeout(function () { if (!drag) bar.classList.remove('is-on'); }, 700);
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
 
