@@ -1113,3 +1113,22 @@
   document.addEventListener('contextmenu', function (e) { if (locked(e.target)) e.preventDefault(); });
   document.addEventListener('dragstart', function (e) { if (locked(e.target)) e.preventDefault(); });
 })();
+
+/* Runde 13b: Feste Ebenen am Seitenende. Papagei und Verlauf (.page-glow) liegen fest im Fenster, gehören aber zum Seiteninhalt.
+   Sobald der Footer aufgedeckt wird, werden sie an der Unterkante des Inhalts abgeschnitten (--page-cut = sichtbarer Footer-Anteil). */
+(function () {
+  var page = document.querySelector('.page');
+  var layers = document.querySelectorAll('.parrot, .page-glow');
+  if (!page || !layers.length) return;
+  var t = false;
+  function upd() {
+    t = false;
+    var pb = page.getBoundingClientRect().bottom;
+    // Abstand von der Unterkante der Ebene (der Papagei ragt unten aus dem Fenster) bis zur Unterkante des Inhalts
+    layers.forEach(function (l) { l.style.setProperty('--page-cut', Math.max(0, Math.ceil(l.getBoundingClientRect().bottom - pb)) + 'px'); });
+  }
+  function req() { if (!t) { t = true; requestAnimationFrame(upd); } }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  upd();
+})();

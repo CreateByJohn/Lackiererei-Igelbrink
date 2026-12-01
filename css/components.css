@@ -1736,3 +1736,8 @@ html:has(.pick[open]){overflow:hidden}
 .tiles-std .process__body .fact__bullets{font-size:.9rem;line-height:1.45;gap:4px}
 .tiles-std .process__body .fact__bullets li{margin:0}
 .tiles-std .process__body h3{font-size:1.18rem}
+
+/* Runde 13b: Ecken des Footers (Startseite). Hinter den Rundungen liegt der Seitenhintergrund (html). Auf der Startseite bekommt er denselben festen Verlauf
+   wie .page-glow, damit an den Ecken keine hellen Zwickel zu sehen sind. */
+html.is-scrolled:has(.page-glow){background:radial-gradient(85vw 120vh at 0 0,rgba(31,42,68,.62) 0%,rgba(31,42,68,calc(.62 * .78)) 35%,rgba(31,42,68,calc(.62 * .42)) 62%,rgba(31,42,68,calc(.62 * .14)) 84%,rgba(31,42,68,0) 100%) fixed,var(--bg)}
+@media (max-width:760px){html.is-scrolled:has(.page-glow){background:radial-gradient(140vw 90vh at 0 0,rgba(31,42,68,calc(.62 * .8)) 0%,rgba(31,42,68,calc(.62 * .35)) 55%,rgba(31,42,68,0) 100%) fixed,var(--bg)}}
