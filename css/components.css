@@ -1625,7 +1625,6 @@ html:has(.pick[open]){overflow:hidden}
 /* #56 Typografie: einheitlicher Überschriften-Stil nach Vorlage „Weitere Leistungen rund um Ihr Fahrzeug“.
    Überschriften Red Hat Display 500 (wie in der Schriftwahl Variante 1 gezeigt), H1 größer, gleicher Stil.
    Untertitel: Fließtextschrift 400 und ein Ton heller (--muted), damit sie dünner wirken als der Titel. */
-:where(h1,h2,h3,h4){font-weight:500}
 .sec-head__lead,.ab__lead{font-family:var(--f-body);font-weight:400;font-size:clamp(1.05rem,1.35vw,1.2rem);line-height:1.6;color:var(--muted);max-width:62ch}
 .more__lead{font-weight:400;color:var(--muted)}
 .more__title{font-weight:500}
@@ -1729,3 +1728,11 @@ html:has(.pick[open]){overflow:hidden}
 .faq4__todo{font-style:italic;color:var(--muted)}
 @media (max-width:640px){.faq4{grid-template-columns:1fr}}
 .partnerbar__list li:first-child img{height:clamp(44px,5vw,62px)}
+
+/* #56 Startseite (dunklerer Verlauf, Runde 12c): Untertitel trotzdem sichtbar heller als die Überschrift, z. B. unter „Unfall gehabt?“ */
+.page:has(>.page-glow) :is(.sec-head__lead,.more__lead,.ab__lead){color:#3e4963}
+/* #66 Unfallinstandsetzung: Ablaufkarten auf das Maß der übrigen Seiten (Bild flacher, Liste in Kartentext-Größe) */
+.tiles-std .process__media{aspect-ratio:16/9;height:auto}
+.tiles-std .process__body .fact__bullets{font-size:.9rem;line-height:1.45;gap:4px}
+.tiles-std .process__body .fact__bullets li{margin:0}
+.tiles-std .process__body h3{font-size:1.18rem}
