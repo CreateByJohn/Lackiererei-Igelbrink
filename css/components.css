@@ -1926,3 +1926,7 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 @media (prefers-reduced-motion:reduce){
   .reveal.is-fade .reveal__item{translate:none;scale:1;transition:opacity .5s ease!important;transition-delay:0s!important}
 }
+
+/* Runde 13p: Glas-Service / Smart Repair – drei Leistungskacheln mit Bild (Aufbau wie „Weitere Leistungen“ der Startseite) */
+.cards--more.cards--trio{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1020px;margin:clamp(22px,3vw,34px) auto 0}
+@media (max-width:820px){.cards--more.cards--trio{grid-template-columns:minmax(0,1fr);max-width:420px}}
