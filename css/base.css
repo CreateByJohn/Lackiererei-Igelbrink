@@ -50,9 +50,6 @@ section{padding-block:var(--section-gap)}
 .parrot,.page-glow{clip-path:inset(0 0 var(--page-cut,0px) 0)}
 
 /* Abstands-Helfer */
-.pt-0{padding-top:0}
-.pt-s{padding-top:var(--section-gap-s)}
-.pb-s{padding-bottom:var(--section-gap-s)}
 
 /* Fokus und Skip-Link */
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
