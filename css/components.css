@@ -1764,3 +1764,9 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .hero-partners__list{gap:14px}
   .hero-partners__list img{height:18px}.hero-partners__list li:first-child img{height:26px}.hero-partners__list li:last-child img{height:14px}
 }
+
+/* Runde 13f: HBC-Bilder (Vorschlag aus Esthers Fotos) statt gestrichelter Platzhalter */
+.hbc__fig{margin:0;display:grid;gap:10px}
+.hbc__fig picture{display:block;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;box-shadow:var(--sh-2)}
+.hbc__fig img{width:100%;height:100%;object-fit:cover}
+.hbc__fig figcaption{font-size:.9rem;color:var(--muted);text-align:center}
