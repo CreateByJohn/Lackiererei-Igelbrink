@@ -1,0 +1,11 @@
+# Netlify: Security-Header für alle Seiten (Launch-Check 2026-12-02, S3/S4)
+# CSP: nur eigene Dateien. Ausnahme: Google-Maps-Karte (iframe, lädt erst nach Klick auf kontakt.html).
+# data: bei Bildern wird für die SVG-Masken in components.css gebraucht.
+# Vor dem Scharfschalten lokal mit erzwungener CSP auf allen Seiten getestet (Chromium + WebKit, keine Verstöße).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

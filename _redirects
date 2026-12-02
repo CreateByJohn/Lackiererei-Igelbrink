@@ -27,3 +27,6 @@
 # Arbeitsordner nicht ausliefern (liegen im Repo, gehören nicht zur Website): immer 404, auch wenn die Datei existiert (!)
 /archiv/*                             /404.html                 404!
 /_archive/*                           /404.html                 404!
+/tools/*                              /404.html                 404!
+/bilder-uebersicht.html               /404.html                 404!
+/bilder-uebersicht                    /404.html                 404!
