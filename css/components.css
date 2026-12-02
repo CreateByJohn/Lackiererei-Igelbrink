@@ -1915,3 +1915,14 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 .stamp__svg{rotate:-9deg;transition:rotate .45s var(--ease-out),scale .45s var(--ease-out)}
 .stamp:hover .stamp__svg{rotate:-3deg;scale:1.04}
 .stamp[data-tip]::after{rotate:none}
+
+/* Runde 13n: Galerie „Unser Betrieb in Bildern“ – flüssiges Einblenden statt 3D-Lerp (js/main.js Galerie-Reveal) */
+.reveal{perspective:none}
+.reveal.is-on .reveal__item{opacity:1;transform:none;will-change:auto}
+.reveal.is-fade .reveal__item{opacity:0;translate:0 48px;scale:.97;
+  transition:opacity .8s cubic-bezier(.22,.61,.36,1),translate .9s cubic-bezier(.22,.61,.36,1),scale .9s cubic-bezier(.22,.61,.36,1)!important;
+  transition-delay:calc(var(--rv-i,0) * 90ms)!important}
+.reveal.is-fade .reveal__item.is-in{opacity:1;translate:none;scale:1}
+@media (prefers-reduced-motion:reduce){
+  .reveal.is-fade .reveal__item{translate:none;scale:1;transition:opacity .5s ease!important;transition-delay:0s!important}
+}

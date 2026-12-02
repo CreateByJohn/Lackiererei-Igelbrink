@@ -497,67 +497,28 @@
   kick();
 })();
 
-// Galerie-Reveal (Runde 11b, Über uns „Unser Betrieb in Bildern“, nach skiper-ui „Scroll images reveal 001“):
-// Jedes Bild startet gedreht, versetzt und nach hinten gekippt im Raum und dreht sich beim Hereinscrollen an seinen Platz, dabei blendet es ein.
-// Werte je Bild zufällig, aber mit festem Startwert (gleich bei jedem Besuch). Fortschritt: Oberkante bei 100 % → 40 % der Fensterhöhe, weich nachgezogen (Lerp).
-// Ausgegeben wird --rv (0 = Start, 1 = an seinem Platz) plus die Zufallswerte als Custom Properties; die Transformation rechnet das CSS.
-// Bei „Bewegung reduzieren“ und ohne JS bleibt alles stehen (.reveal ohne .is-on).
+// Galerie-Reveal (Über uns „Unser Betrieb in Bildern“). Runde 13n: einfache, flüssige Variante statt 3D-Drehung mit Lerp je Frame
+// (die alte Fassung schrieb pro Frame Werte und las danach Positionen aus – Layout-Neuberechnung bei jedem Bild, wirkte stockend).
+// Jetzt: jedes Bild gleitet einmal beim Hereinscrollen von unten ein und blendet auf (nur transform/opacity, per CSS-Übergang),
+// je Reihe leicht versetzt (--rv-i). Bei „Bewegung reduzieren“ nur kurzes Einblenden ohne Bewegung.
 (function () {
   var lists = document.querySelectorAll('.reveal');
   if (!lists.length) return;
-  // Runde 13 (#62): bei „Bewegung reduzieren“ statt gar nichts ein ruhiges Einblenden (ohne 3D-Drehung)
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    lists.forEach(function (list) { list.classList.add('is-fade'); });
-    var fio = 'IntersectionObserver' in window && new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); fio.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('.reveal__item').forEach(function (el) { if (fio) fio.observe(el); else el.classList.add('is-in'); });
-    return;
-  }
-  var seed = 7;
-  function rnd(min, max) { seed = (seed * 16807) % 2147483647; return min + (seed / 2147483647) * (max - min); }
-  var items = [];
+  var cols = function (list) { return Math.max(1, getComputedStyle(list).gridTemplateColumns.split(' ').length); };
   lists.forEach(function (list) {
-    list.querySelectorAll('.reveal__item').forEach(function (el) {
-      el.style.setProperty('--rv-rx', rnd(35, 70).toFixed(1) + 'deg');
-      el.style.setProperty('--rv-ry', rnd(-28, 28).toFixed(1) + 'deg');
-      el.style.setProperty('--rv-rz', rnd(-12, 12).toFixed(1) + 'deg');
-      el.style.setProperty('--rv-x', rnd(-80, 80).toFixed(0) + 'px');
-      el.style.setProperty('--rv-y', rnd(140, 280).toFixed(0) + 'px');
-      el.style.setProperty('--rv-z', rnd(-500, -200).toFixed(0) + 'px');
-      items.push({ el: el, cur: 0, on: false });
-    });
-    list.classList.add('is-on');
+    var n = cols(list);
+    list.querySelectorAll('.reveal__item').forEach(function (el, i) { el.style.setProperty('--rv-i', i % n); });
+    list.classList.add('is-fade');
   });
-  var running = false;
-  function goal(o) {
-    var vh = window.innerHeight, top = o.el.getBoundingClientRect().top;
-    var p = (vh - top) / (vh * 0.6);
-    p = Math.max(0, Math.min(1, p));
-    return 1 - Math.pow(1 - p, 3);
-  }
-  function frame() {
-    var moving = false;
-    items.forEach(function (o) {
-      var t = o.on ? goal(o) : (o.el.getBoundingClientRect().top < 0 ? 1 : 0);
-      o.cur += (t - o.cur) * 0.14;
-      if (Math.abs(t - o.cur) < 0.002) o.cur = t; else moving = true;
-      o.el.style.setProperty('--rv', o.cur.toFixed(3));
-    });
-    running = moving;
-    if (moving) requestAnimationFrame(frame);
-  }
-  function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
-  items.forEach(function (o) { o.cur = goal(o); o.el.style.setProperty('--rv', o.cur.toFixed(3)); });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { items.forEach(function (o) { if (o.el === e.target) o.on = e.isIntersecting; }); });
-      kick();
-    }, { rootMargin: '200px 0px' });
-    items.forEach(function (o) { io.observe(o.el); });
-  } else items.forEach(function (o) { o.on = true; });
-  window.addEventListener('scroll', kick, { passive: true });
-  window.addEventListener('resize', kick);
+  var items = document.querySelectorAll('.reveal__item');
+  if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  items.forEach(function (el) {
+    // bereits oberhalb (z. B. nach Neuladen weiter unten): sofort zeigen
+    if (el.getBoundingClientRect().bottom < 0) el.classList.add('is-in'); else io.observe(el);
+  });
 })();
 
 // Hero-Slider (Startseite): Überblendung alle --slide-ms (7 s), Ken-Burns-Zoom und Fortschrittslinien über CSS (effects.css).
@@ -1089,20 +1050,41 @@
   window.addEventListener('resize', pull);
 })();
 
-/* Runde 13 (#59): WhatsApp-Links. Nummer international ohne + und Leerzeichen eintragen (z. B. 4917612345678) – Nummer vorher von Ali bestätigen lassen.
-   Solange leer: Link öffnet nichts, sondern zeigt kurz „Nummer folgt“. */
+/* Runde 13 (#59/13n): WhatsApp-Links – alle Elemente mit data-wa öffnen den Chat mit dem Betrieb (wa.me, funktioniert auf Handy und Desktop/WhatsApp Web).
+   NUMMER HIER EINTRAGEN – Schreibweise egal („0176 12345678“, „+49 176 1234 5678“, „4917612345678“); vorher von Ali bestätigen lassen.
+   Eigener Begrüßungstext je Link mit data-wa-text="…". Solange die Nummer leer ist: kein Link, kurzer Hinweis „Nummer folgt“. */
 (function () {
   var WA_NUMMER = '';
   var WA_TEXT = 'Hallo Lackiertechnik Igelbrink, ich habe eine Frage zu meinem Fahrzeug:';
-  document.querySelectorAll('[data-wa]').forEach(function (a) {
-    if (WA_NUMMER) { a.href = 'https://wa.me/' + WA_NUMMER + '?text=' + encodeURIComponent(WA_TEXT); return; }
-    a.removeAttribute('target');
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      a.classList.add('wa-pending');
-      clearTimeout(a._waT); a._waT = setTimeout(function () { a.classList.remove('wa-pending'); }, 1800);
+  function norm(n) {
+    var d = String(n || '').replace(/[^0-9+]/g, '');
+    if (d.indexOf('+') === 0) d = d.slice(1);
+    else if (d.indexOf('00') === 0) d = d.slice(2);
+    else if (d.indexOf('0') === 0) d = '49' + d.slice(1);   // deutsche Nummer ohne Ländervorwahl
+    return /^[1-9][0-9]{7,14}$/.test(d) ? d : '';
+  }
+  function apply(nummer) {
+    var num = norm(nummer);
+    document.querySelectorAll('[data-wa]').forEach(function (a) {
+      if (num) {
+        a.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(a.getAttribute('data-wa-text') || WA_TEXT);
+        a.target = '_blank'; a.rel = 'noopener';
+        a.removeAttribute('aria-disabled');
+        return;
+      }
+      a.removeAttribute('target');
+      if (a._waBound) return; a._waBound = true;
+      a.addEventListener('click', function (e) {
+        if (a.href.indexOf('wa.me') > -1) return;
+        e.preventDefault();
+        a.classList.add('wa-pending');
+        clearTimeout(a._waT); a._waT = setTimeout(function () { a.classList.remove('wa-pending'); }, 1800);
+      });
     });
-  });
+    return num;
+  }
+  window.igbWhatsApp = apply;   // nur zum Testen in der Konsole: igbWhatsApp('0176 12345678')
+  apply(WA_NUMMER);
 })();
 
 /* Runde 13 (#60): Zertifikate nur zum Ansehen – kein Rechtsklick „Bild speichern unter“, kein Ziehen auf den Desktop
