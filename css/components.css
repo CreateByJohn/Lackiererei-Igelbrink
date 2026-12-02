@@ -1837,3 +1837,22 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 @media (max-width:1100px){.process--glass .process__step{min-height:0}.process--glass .process__body{margin-top:200px}}
 @media (max-width:640px){.process--glass .process__body{margin-top:170px}}
 .process--glass .process__media img[src*="179-hub-team"]{object-position:30% 35%}
+
+/* Runde 13j: Textfeld der Versicherungs-Kacheln im Glas-Look der Schwerpunkte (.glass-tile): dunkel getöntes Milchglas, helle Kante, weiße Schrift.
+   Titelzeile immer zwei Zeilen hoch, damit die Stichpunkte in allen Kacheln auf gleicher Höhe beginnen. */
+.process--glass .process__body{border:0;border-radius:var(--radius-tile);color:var(--on-image);text-shadow:0 1px 10px rgba(17,23,38,.55);
+  background:linear-gradient(var(--glass-row),var(--glass-row)),var(--glass-tile-tint);box-shadow:var(--sh-glass);
+  -webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3)}
+.process--glass .process__media::after{background:linear-gradient(180deg,rgba(17,25,44,0) 25%,rgba(17,25,44,.55) 100%)}
+.process--glass .process__body>h3{color:var(--white);font-weight:500;min-height:calc(2 * 1.25em);display:flex;align-items:flex-end;justify-content:center}
+.process--glass .process__list{margin-top:14px}
+.process--glass .process__list li{color:var(--on-glass-muted)}
+.process--glass .process__list li::before{top:.58em}
+.nowrap{white-space:nowrap}
+
+/* Runde 13j: Schwerpunkte – kurzer Satz unter dem Titel, Titel höher (nicht mehr senkrecht mittig in einer drei Zeilen hohen Zeile) */
+.cards--5 .glass-tile h3{align-self:end;min-height:0;display:block}
+.glass-tile__txt{grid-row:2;margin:8px 0 0;font-size:.86rem!important;line-height:1.45;color:var(--on-glass-muted);text-wrap:balance}
+@media (min-width:1100px){.cards--5 .svc__media{aspect-ratio:3/4.25}}
+.process--glass .process__body>h3{flex-direction:column;align-items:center;justify-content:flex-end}
+@media (min-width:1100px){.cards--5 #svc-title-5 .nowrap{font-size:.92em}}
