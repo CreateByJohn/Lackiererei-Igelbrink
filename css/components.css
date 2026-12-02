@@ -1856,3 +1856,12 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 @media (min-width:1100px){.cards--5 .svc__media{aspect-ratio:3/4.25}}
 .process--glass .process__body>h3{flex-direction:column;align-items:center;justify-content:flex-end}
 @media (min-width:1100px){.cards--5 #svc-title-5 .nowrap{font-size:.92em}}
+
+/* Runde 13k: Titel in allen drei Kachelreihen der Startseite oben bündig auf einer Ebene; Titelzeile zwei Zeilen hoch,
+   damit Satz bzw. Stichpunkte darunter ebenfalls auf einer Linie beginnen. */
+.cards--5 .glass-tile h3,.cards--more .glass-tile h3{align-self:start;display:block;min-height:calc(2 * 1.22em)}
+@media (min-width:1100px){.cards--more .glass-tile h3{display:block;min-height:calc(2 * 1.22em)}}
+.cards--more .glass-tile{align-content:start}
+.process--glass .process__body>h3{justify-content:flex-start}
+/* Blauer Verlauf nach unten wie auf den Schwerpunkt-Karten (--foot-grad) */
+.process--glass .process__media::after{background:var(--foot-grad)}
