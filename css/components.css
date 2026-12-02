@@ -1822,3 +1822,18 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 }
 @media (max-width:1100px){.process--glass .process__step{min-height:0}.process--glass .process__body{margin-top:180px}}
 @media (max-width:640px){.process--glass .process__body::before{left:50%;translate:-50% 0}.process--glass .process__body{margin-top:150px}}
+
+/* Runde 13i: Glas-Kacheln Versicherungsschaden – Stichpunkte statt Fließtext, Glasfläche mit radialem Verlauf (unten deckender, oben durchsichtiger),
+   Fläche tiefer angesetzt, damit mehr vom Foto sichtbar bleibt. */
+.process--glass .process__step{min-height:clamp(440px,34vw,500px)}
+.process--glass .process__body{flex:1;margin-top:clamp(170px,14vw,210px);
+  background:radial-gradient(140% 110% at 50% 100%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 45%,rgba(255,255,255,.62) 80%,rgba(255,255,255,.5) 100%);
+  border-color:rgba(255,255,255,.5)}
+.process--glass .process__body>h3{font-size:1.06rem;line-height:1.25}
+.process__list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+.process__list li{position:relative;padding-left:16px;font-size:.88rem;line-height:1.4;color:var(--fg)}
+.process__list li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.process__list a{color:inherit}
+@media (max-width:1100px){.process--glass .process__step{min-height:0}.process--glass .process__body{margin-top:200px}}
+@media (max-width:640px){.process--glass .process__body{margin-top:170px}}
+.process--glass .process__media img[src*="179-hub-team"]{object-position:30% 35%}
