@@ -1799,3 +1799,44 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
     width:var(--process-badge);height:var(--process-badge);margin:0;font-size:1.2rem}
   .process--glass .process__body>h3{min-height:0;justify-content:center}
 }
+
+/* ==========================================================================
+   Runde 15 (Desktop, ab 761 px): Kacheln, Weitere Leistungen, Partner im Hero
+   ========================================================================== */
+@media (min-width:761px){
+  /* Glas-Kacheln: Symbol → Titel und Titel → Text gleich weit; Titel ohne feste Zwei-Zeilen-Höhe, Button sitzt unten */
+  .glass-tile{display:flex;flex-direction:column;align-items:center}
+  .cards--5 .glass-tile h3,.cards--more .glass-tile h3,.glass-tile h3{min-height:0;display:block;align-self:auto}
+  .glass-tile h3{margin-top:10px}
+  .glass-tile p,.glass-tile__txt{margin:13px 0 0}
+  .svc--link .glass-tile h3{margin-top:6px}
+  .svc--link .glass-tile p{margin-top:11px}
+  .glass-tile .btn{margin-top:auto;align-self:center}
+  .glass-tile p+.btn,.glass-tile__txt+.btn{margin-top:auto}
+  .glass-tile>.btn{position:relative;top:0}
+  .glass-tile p:has(+.btn),.glass-tile__txt:has(+.btn){margin-bottom:14px}
+
+  /* Ablauf-Karten (.process): Nummer → Titel und Titel → Text gleich weit; Text folgt direkt dem Titel statt einer gemeinsamen Zeile */
+  .process__body{display:flex;flex-direction:column}
+  .process__body>:not(h3){margin-top:var(--proc-gap,12px)}
+  .process--glass .process__body>h3{min-height:0}
+  .process--glass .process__body>.process__more,.process--glass .process__body>.process__list{margin-top:var(--proc-gap-glass,15px)}
+
+  /* Partner im Hero: Überschrift über den drei Logos, feiner Strich darunter, Logos etwas größer */
+  .hero-partners{flex-direction:column;align-items:center;gap:10px}
+  .hero-partners__label{padding:0 4px 7px;border-bottom:1px solid rgba(255,255,255,.32);min-width:100%;text-align:center}
+  .hero-partners__list img{height:23px}
+  .hero-partners__list li:first-child img{height:38px}
+  .hero-partners__list li:last-child img{height:19px}
+}
+@media (min-width:1101px){
+  /* Weitere Leistungen: breitere Kacheln, damit „Hohlraumkonservierung“ auf eine Zeile passt */
+  .cards--more{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1240px;margin-inline:auto;justify-content:normal}
+  .cards--more .svc__media{aspect-ratio:3/4.2}
+}
+
+/* Unfallinstandsetzung: Ablauf jetzt in vier Karten (Abwicklung, Karosseriearbeiten, Lackierung, Übergabe) */
+.process--glass-long.process--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.process--glass-long.process--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.process--glass-long.process--4{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1101px){.tiles-std .process--glass-long.process--4{max-width:1240px}}
