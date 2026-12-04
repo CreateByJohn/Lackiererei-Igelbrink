@@ -1762,3 +1762,40 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 /* 404-Seite: Wege zurück */
 .err-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .legal-text .err-links .btn{color:var(--on-accent);font-weight:600;overflow-wrap:normal}
+
+/* ==========================================================================
+   Runde 14: Anpassungen nur für die mobile Ansicht (bis 760 px bzw. 640 px).
+   Desktop bleibt unverändert, alle Regeln stehen in Media Queries.
+   ========================================================================== */
+@media (max-width:760px){
+  /* Leiste unten: Online-Termin ohne orange Fläche, wie Anrufen/WhatsApp/Route */
+  .infobar__termin{background:none;color:var(--fg)}
+  .infobar__termin svg{color:var(--accent)}
+  .infobar__item{font-size:.76rem}
+  /* So erreichen Sie uns: rechte Hinweiswörter weg, die ganze Zeile bleibt der Link */
+  .kx__row{grid-template-columns:44px minmax(0,1fr)}
+  .kx__go{display:none}
+  /* Safari: gezoomte Bilder (Ken-Burns) sauber im runden Rahmen abschneiden */
+  .svc__media,.process__media,.lk__img{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+  /* Social Media: weniger Innenabstand, Buttons passen in die Kachel */
+  .social{padding:26px 16px}
+  .sm-tile{padding:16px 16px calc(var(--foot-logo-gap) + var(--foot-logo-h) + 18px)}
+  .sm-tile__foot{justify-items:stretch}
+  .sm-tile__foot .btn{width:100%;justify-content:center;padding-inline:14px;font-size:.9rem}
+  /* Freie Texte (nicht Überschriften, nicht in Kacheln): weißer radialer Verlauf dahinter, damit sie vor dem Papagei lesbar sind */
+  .sec-head__lead,.sec-head>p:not(.eyebrow),.more__lead,.ab__lead,.ab2__text>p,.ab2__band,.rvx__picked{position:relative;isolation:isolate}
+  .sec-head__lead::after,.sec-head>p:not(.eyebrow)::after,.more__lead::after,.ab__lead::after,.ab2__text>p::after,.ab2__band::after,.rvx__picked::after{
+    content:"";position:absolute;inset:-40px -24px;z-index:-1;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 60%,rgba(255,255,255,0) 100%)}
+  /* Navigationsleiste etwas weniger durchsichtig (Desktop: .58) */
+  .site-nav{--nav-glass:rgba(255,255,255,.8)}
+  /* Footer: Kacheln Anfahrt (Route planen) und Kontakt ausblenden, beides steht schon in der Leiste unten */
+  .ft-card:has(#ft-adresse),.ft-card:has(#ft-kontakt){display:none}
+}
+@media (max-width:640px){
+  /* Versicherungsschaden: Nummer mittig auf der Oberkante der Glasfläche (wie Desktop), gleiche Abstände in allen Karten */
+  .process--glass .process__body{padding-top:calc(var(--process-badge) / 2 + 14px)}
+  .process--glass .process__body::before{position:absolute;left:50%;top:calc(var(--process-badge) / -2);translate:-50% 0;
+    width:var(--process-badge);height:var(--process-badge);margin:0;font-size:1.2rem}
+  .process--glass .process__body>h3{min-height:0;justify-content:center}
+}
