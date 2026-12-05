@@ -1782,11 +1782,28 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .sm-tile{padding:16px 16px calc(var(--foot-logo-gap) + var(--foot-logo-h) + 18px)}
   .sm-tile__foot{justify-items:stretch}
   .sm-tile__foot .btn{width:100%;justify-content:center;padding-inline:14px;font-size:.9rem}
-  /* Freie Texte (nicht Überschriften, nicht in Kacheln): weißer radialer Verlauf dahinter, damit sie vor dem Papagei lesbar sind */
-  .sec-head__lead,.sec-head>p:not(.eyebrow),.more__lead,.ab__lead,.ab2__text>p,.ab2__band,.rvx__picked{position:relative;isolation:isolate}
-  .sec-head__lead::after,.sec-head>p:not(.eyebrow)::after,.more__lead::after,.ab__lead::after,.ab2__text>p::after,.ab2__band::after,.rvx__picked::after{
-    content:"";position:absolute;inset:-40px -24px;z-index:-1;pointer-events:none;
-    background:radial-gradient(closest-side,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 60%,rgba(255,255,255,0) 100%)}
+  /* Freie Texte (nicht Überschriften, nicht in Kacheln): Glas-Kachel in Weiß dahinter (Runde 17), gleicher Aufbau wie .glass-tile
+     (Blur + Sättigung, heller Innenrand, weicher Schatten), nur weiß getönt statt navy. Größen per Skript gegen Überschneidung mit anderer Schrift geprüft. */
+  .sec-head__lead,.sec-head>p:not(.eyebrow),.more__lead,.ab2__text,.ab2__band,.rvx__picked{position:relative;isolation:isolate}
+  .sec-head__lead::after,.sec-head>p:not(.eyebrow)::after,.more__lead::after,.ab2__text::after,.ab2__band::after,.rvx__picked::after{
+    content:"";position:absolute;z-index:-1;pointer-events:none;inset:-10px -12px -12px;border-radius:var(--radius-tile);
+    background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)),rgba(255,255,255,.22);
+    -webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 10px 24px -14px rgba(22,30,49,.28)}
+  /* Glaskachel immer so breit wie die Karten (Seitenrand --gutter), Text 12 px eingerückt; Abstände halten die Fläche frei von den Überschriften */
+  .sec-head__lead::after,.sec-head>p:not(.eyebrow)::after,.more__lead::after,.ab2__text::after,.ab2__band::after,.rvx__picked::after{
+    left:50%;right:auto;width:calc(100vw - 2 * var(--gutter));translate:-50% 0}
+  .sec-head__lead,.sec-head>p:not(.eyebrow),.more__lead,.ab2__text,.ab2__band{padding-inline:12px;max-width:calc(100vw - 2 * var(--gutter));margin-inline:auto}
+  .sec-head__lead,.sec-head>p:not(.eyebrow){margin-top:20px}
+  .more__lead{margin-top:18px}
+  .ab2__text::after{top:-16px;bottom:-16px}
+  .ab2__band::after{top:8px;bottom:8px}   /* Glas bleibt innerhalb der Linien oben und unten (Rahmen des Bands) */
+
+  /* Leiste unten etwas flacher (vorher 64 px Tap-Fläche + Rand) */
+  :root{--fab-h:52px}
+  .infobar{padding:4px}
+  .infobar__item{gap:2px;padding:4px}
+  .infobar__item svg{width:20px;height:20px}
   /* Navigationsleiste etwas weniger durchsichtig (Desktop: .58) */
   .site-nav{--nav-glass:rgba(255,255,255,.8)}
   /* Footer: Kacheln Anfahrt (Route planen) und Kontakt ausblenden, beides steht schon in der Leiste unten */
