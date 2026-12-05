@@ -1840,3 +1840,19 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 @media (max-width:1100px){.process--glass-long.process--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.process--glass-long.process--4{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:1101px){.tiles-std .process--glass-long.process--4{max-width:1240px}}
+
+/* ==========================================================================
+   Runde 16: Stempel rechts im Hero, gleiche Abstände bis zum Button, WhatsApp orange
+   ========================================================================== */
+/* Hero: Stempel rechts neben den Partnern (alle Breiten) */
+.hero-foot .stamp{order:2}
+/* WhatsApp in der Leiste in Markenorange statt WhatsApp-Grün */
+.infobar__wa svg{color:var(--accent)}
+@media (min-width:761px){
+  /* Glas-Kacheln: Symbol → Titel → Text → Button überall gleich weit; freier Platz bleibt unter dem Button */
+  .glass-tile p:has(+.btn),.glass-tile__txt:has(+.btn){margin-bottom:0}
+  .glass-tile .btn,.glass-tile p+.btn,.glass-tile__txt+.btn{margin-top:var(--tile-btn-gap,10px)}
+  .svc--link .glass-tile .btn{margin-top:9px}
+  /* Ablauf-Karten mit Link: Link direkt unter den Stichpunkten, gleicher Abstand wie Nummer → Titel → Text */
+  .process--glass-long .process__link{margin-top:0;padding-top:var(--proc-link-gap,10px)}
+}
