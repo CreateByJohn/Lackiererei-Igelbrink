@@ -1942,3 +1942,38 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .process--glass .process__body>.process__more,.process--glass .process__body>.process__list{margin-top:var(--proc-gap-m,13px)}
   .process--glass-long .process__link{margin-top:0;padding-top:var(--proc-link-gap-m,9px)}
 }
+
+/* ==========================================================================
+   Runde 18b (mobil): Glas-Textkacheln wie die Textkacheln der Serviceleistungen (.lk__body):
+   orange Oberkante und IL-Symbol oben rechts; dezente orange Trennlinie über „Mehr …“-Links in Textkacheln
+   ========================================================================== */
+@media (max-width:760px){
+  .sec-head:has(.sec-head__lead,>p:not(.eyebrow)):not(:has(.eyebrow--on-dark))::after,#ueber-uns>.sec-head::after,.more::after,
+  #ueber-uns.has-ab-head .ab2__text::after{border-top:var(--card-top)}
+  /* Platz für das Symbol: Inhalt rückt 26 px tiefer, die Oberkante der Kachel bleibt, wo sie war */
+  .sec-head:has(.sec-head__lead,>p:not(.eyebrow)):not(:has(.eyebrow--on-dark)) .eyebrow,#ueber-uns>.sec-head .eyebrow{margin-top:26px}
+  .more{padding-top:26px}
+  #ueber-uns.has-ab-head .ab2__text::after{top:calc(-1 * (var(--ab-head-h) + 26px))}
+  /* IL-Symbol oben rechts in der Kachel (30 px breit wie .lk__mark), 14 px vom Rand */
+  .sec-head:has(.sec-head__lead,>p:not(.eyebrow)):not(:has(.eyebrow--on-dark))::before,#ueber-uns>.sec-head::before,.more::before{
+    content:"";position:absolute;z-index:1;width:30px;height:17px;pointer-events:none;opacity:.95;
+    background:url("../assets/img/il-symbol.svg") center/contain no-repeat;
+    left:calc(50% + (100vw - 2 * var(--gutter)) / 2 - 44px);top:78px}
+  .more::before{top:0}
+
+  /* Dezente orange Trennlinie über „Mehr …“-Links in Textkacheln (Über uns, Serviceleistungen, Ablauf Unfallinstandsetzung) */
+  .ab2__text .btn{overflow:visible;margin-top:26px}
+  .ab2__text .btn::before,.lk__actions::before,.process--glass-long .process__link::before{
+    content:"";position:absolute;left:50%;width:min(240px,70%);height:1px;translate:-50% 0;transform:none;z-index:0;
+    background:linear-gradient(90deg,transparent,var(--accent) 25%,var(--accent) 75%,transparent);opacity:.65}
+  .ab2__text .btn::before{top:-14px;width:240px}
+  /* Textkacheln der Serviceleistungen mittig wie die Glaskacheln: Symbol in eigener Zeile oben rechts, Innenabstand links/rechts gleich */
+  .lk__body{padding:46px 22px 20px;text-align:center}
+  .lk__body h3{justify-content:center}
+  .lk__mark{top:18px;right:18px}
+  .lk__actions{display:flex;justify-content:center;text-align:center}
+  .lk__actions{position:relative;padding-top:16px;margin-top:6px}
+  .lk__actions::before{top:0}
+  .process--glass-long .process__link{position:relative;margin-top:14px;padding-top:14px;text-align:center;align-self:stretch}
+  .process--glass-long .process__link::before{top:0}
+}
