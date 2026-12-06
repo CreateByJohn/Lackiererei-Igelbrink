@@ -1834,10 +1834,10 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   /* Glas-Kacheln: Symbol → Titel und Titel → Text gleich weit; Titel ohne feste Zwei-Zeilen-Höhe, Button sitzt unten */
   .glass-tile{display:flex;flex-direction:column;align-items:center}
   .cards--5 .glass-tile h3,.cards--more .glass-tile h3,.glass-tile h3{min-height:0;display:block;align-self:auto}
-  .glass-tile h3{margin-top:10px}
-  .glass-tile p,.glass-tile__txt{margin:13px 0 0}
-  .svc--link .glass-tile h3{margin-top:6px}
-  .svc--link .glass-tile p{margin-top:11px}
+  .glass-tile h3{margin-top:8px}
+  .glass-tile p,.glass-tile__txt{margin:11px 0 0}
+  .svc--link .glass-tile h3{margin-top:4px}
+  .svc--link .glass-tile p{margin-top:9px}
   .glass-tile .btn{margin-top:auto;align-self:center}
   .glass-tile p+.btn,.glass-tile__txt+.btn{margin-top:auto}
   .glass-tile>.btn{position:relative;top:0}
@@ -1878,8 +1878,8 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 @media (min-width:761px){
   /* Glas-Kacheln: Symbol → Titel → Text → Button überall gleich weit; freier Platz bleibt unter dem Button */
   .glass-tile p:has(+.btn),.glass-tile__txt:has(+.btn){margin-bottom:0}
-  .glass-tile .btn,.glass-tile p+.btn,.glass-tile__txt+.btn{margin-top:var(--tile-btn-gap,10px)}
-  .svc--link .glass-tile .btn{margin-top:9px}
+  .glass-tile .btn,.glass-tile p+.btn,.glass-tile__txt+.btn{margin-top:var(--tile-btn-gap,13px)}
+  .svc--link .glass-tile .btn{margin-top:12px}
   /* Ablauf-Karten mit Link: Link direkt unter den Stichpunkten, gleicher Abstand wie Nummer → Titel → Text */
   .process--glass-long .process__link{margin-top:0;padding-top:var(--proc-link-gap,10px)}
 }
@@ -1905,8 +1905,10 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .ft-hiring{order:0;justify-content:center}
   .ft-up{position:absolute;top:0;right:0;margin:0}   /* Pfeil nach oben bleibt rechts neben dem mittigen Logo */
   .ft-card{align-items:center}
-  .ft-contact a{justify-content:center}
-  .ft-contact span{text-align:left}
+  /* Listen (Folgen): als Block mittig, darin Symbole und Texte linksbündig untereinander – so stehen alle Symbole auf einer Linie */
+  .ft-contact{width:max-content;max-width:100%;margin-inline:auto}
+  .ft-contact a{justify-content:flex-start}
+  .ft-contact span,.ft-contact span *{text-align:left}
   .legal li:has(a[href="disclaimer.html"]),.legal li:has(a[href="widerruf.html"]),.legal li:has(a[href="agb.html"]){display:none}
 
   /* Hamburger-Menü: Unterseiten der Serviceleistungen mit orangem Punkt */
@@ -1929,16 +1931,19 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .hero__text .hero__lead{margin-top:17px}
   .hero-foot{margin-top:3px}   /* Abstände Punkte → Titel → Linie → Unterzeile → Text → Partner jeweils ca. 18 px (Linie mittig zwischen Titel und Unterzeile) */
 
+  /* Hero Startseite: „Partner“ über den drei Logos mit feinem Strich darunter, Stempel rechts daneben (wie am Desktop) */
+  .hero-partners{flex-direction:column;align-items:center;gap:8px}
+  .hero-partners__label{padding:0 4px 6px;border-bottom:1px solid rgba(255,255,255,.32);min-width:100%;text-align:center}
   /* Über uns: „Mehr über uns“ dezent wie „Mehr erfahren“ auf den Serviceleistungen (.lk__more) */
   .ab2__text .btn{background:none;border:0;box-shadow:none;min-height:0;padding:4px 0;font-size:.88rem;font-weight:500;color:var(--muted);text-shadow:none}
 
   /* Kacheln Schwerpunkte und Weitere Leistungen: Titel etwas kräftiger */
-  .cards--5 .glass-tile h3,.cards--more .glass-tile h3{font-weight:600}
-  /* Kacheln: Symbol → Titel → Text → Button gleich weit (12 px), wie am Desktop */
+  .cards--5 .glass-tile h3,.cards--more .glass-tile h3{font-weight:600;display:block;min-height:0;align-self:auto}   /* block statt Spalten-Flex (ältere Regel), sonst bricht „ / Oldtimer“ als eigenes Element um */
+  /* Kacheln: Symbol → Titel → Text → Button sichtbar gleich weit (ca. 14 px) */
   .glass-tile{display:flex;flex-direction:column;align-items:center}
-  .glass-tile h3{min-height:0;display:block;margin-top:-4px}
-  .glass-tile p,.glass-tile__txt{margin:3px 0 0}
-  .glass-tile .btn{margin-top:12px;align-self:center}
+  .glass-tile h3{min-height:0;display:block;margin-top:2px}
+  .glass-tile p,.glass-tile__txt{margin:9px 0 0}
+  .glass-tile .btn{margin-top:11px;align-self:center}   /* sichtbar je ca. 14 px: Symbol → Titel → Text → Button (per Pixel gemessen) */
   .process--glass .process__body>.process__more,.process--glass .process__body>.process__list{margin-top:var(--proc-gap-m,13px)}
   .process--glass-long .process__link{margin-top:0;padding-top:var(--proc-link-gap-m,9px)}
 }
