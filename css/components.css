@@ -1782,21 +1782,31 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .sm-tile{padding:16px 16px calc(var(--foot-logo-gap) + var(--foot-logo-h) + 18px)}
   .sm-tile__foot{justify-items:stretch}
   .sm-tile__foot .btn{width:100%;justify-content:center;padding-inline:14px;font-size:.9rem}
-  /* Freie Texte (nicht Überschriften, nicht in Kacheln): Glas-Kachel in Weiß dahinter (Runde 17), gleicher Aufbau wie .glass-tile
-     (Blur + Sättigung, heller Innenrand, weicher Schatten), nur weiß getönt statt navy. Größen per Skript gegen Überschneidung mit anderer Schrift geprüft. */
-  .sec-head__lead,.sec-head>p:not(.eyebrow),.more__lead,.ab2__text,.ab2__band,.rvx__picked{position:relative;isolation:isolate}
-  .sec-head__lead::after,.sec-head>p:not(.eyebrow)::after,.more__lead::after,.ab2__text::after,.ab2__band::after,.rvx__picked::after{
-    content:"";position:absolute;z-index:-1;pointer-events:none;inset:-10px -12px -12px;border-radius:var(--radius-tile);
-    background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)),rgba(255,255,255,.22);
+  /* Freie Texte: weiße Glas-Kachel (Runde 17, Runde 18 größer und etwas transparenter). Aufbau wie .glass-tile (Blur, heller Innenrand),
+     so breit wie die Karten. Runde 18: Augenbraue und Überschrift liegen mit in der Kachel, nur das Symbol darüber bleibt draußen.
+     Kopf mit Untertitel (.sec-head) → eine Kachel ab der Augenbraue; „Über uns“: Kopf + Text als eine durchgehende Kachel (zwei Teile ohne Fuge);
+     „Weitere Leistungen“: Titel + Text (.more). Größen per Skript gegen Überschneidung mit anderer Schrift geprüft. */
+  .sec-head:has(.sec-head__lead,>p:not(.eyebrow)):not(:has(.eyebrow--on-dark)),#ueber-uns>.sec-head,.more,.ab2__text,.ab2__band,.rvx__picked{position:relative;isolation:isolate}
+  .sec-head:has(.sec-head__lead,>p:not(.eyebrow)):not(:has(.eyebrow--on-dark))::after,#ueber-uns>.sec-head::after,.more::after,.ab2__text::after,.ab2__band::after,.rvx__picked::after{
+    content:"";position:absolute;z-index:-1;pointer-events:none;top:-12px;bottom:-14px;left:50%;width:calc(100vw - 2 * var(--gutter));translate:-50% 0;
+    border-radius:var(--radius-tile);
+    background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.42)),rgba(255,255,255,.2);
     -webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 10px 24px -14px rgba(22,30,49,.28)}
-  /* Glaskachel immer so breit wie die Karten (Seitenrand --gutter), Text 12 px eingerückt; Abstände halten die Fläche frei von den Überschriften */
-  .sec-head__lead::after,.sec-head>p:not(.eyebrow)::after,.more__lead::after,.ab2__text::after,.ab2__band::after,.rvx__picked::after{
-    left:50%;right:auto;width:calc(100vw - 2 * var(--gutter));translate:-50% 0}
-  .sec-head__lead,.sec-head>p:not(.eyebrow),.more__lead,.ab2__text,.ab2__band{padding-inline:12px;max-width:calc(100vw - 2 * var(--gutter));margin-inline:auto}
-  .sec-head__lead,.sec-head>p:not(.eyebrow){margin-top:20px}
-  .more__lead{margin-top:18px}
-  .ab2__text::after{top:-16px;bottom:-16px}
+  /* Kopf: Kachel beginnt 14 px über der Augenbraue, das Symbol (58 px + 2 × 10 px Abstand) bleibt frei */
+  .sec-head:has(.sec-head__lead,>p:not(.eyebrow)):not(:has(.eyebrow--on-dark))::after,#ueber-uns>.sec-head::after{top:64px}
+  .sec-head__lead,.sec-head>p:not(.eyebrow),.more__lead,.ab2__text,.ab2__band,.more__title{padding-inline:12px;max-width:calc(100vw - 2 * var(--gutter));margin-inline:auto}
+  .sec-head__lead,.sec-head>p:not(.eyebrow){margin-top:6px}
+  /* Über uns: Kopf und Text in EINER Kachel. js/main.js misst die Höhe des Kopfs ab der Augenbraue (--ab-head-h); die Kachel des Texts
+     reicht dann nach oben bis über die Augenbraue. Ohne JS: zwei aneinanderstoßende Teile (Kopf oben rund, Text unten rund). */
+  #ueber-uns>.sec-head{margin-bottom:0;padding-bottom:16px}
+  #ueber-uns>.sec-head::after{bottom:0;border-radius:var(--radius-tile) var(--radius-tile) 0 0;box-shadow:inset 1px 1px 0 rgba(255,255,255,.8),inset -1px 0 0 rgba(255,255,255,.8)}
+  .ab2__text{padding-top:4px}
+  .ab2__text::after{top:0;bottom:-16px;border-radius:0 0 var(--radius-tile) var(--radius-tile);box-shadow:inset 1px -1px 0 rgba(255,255,255,.8),inset -1px 0 0 rgba(255,255,255,.8),0 10px 24px -14px rgba(22,30,49,.28)}
+  #ueber-uns.has-ab-head>.sec-head::after{content:none}
+  #ueber-uns>.sec-head{z-index:1}   /* Augenbraue und Überschrift liegen über der gemeinsamen Glaskachel des Texts */
+  #ueber-uns.has-ab-head .ab2__text::after{top:calc(-1 * var(--ab-head-h));border-radius:var(--radius-tile);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 10px 24px -14px rgba(22,30,49,.28)}
+  .more::after{top:-14px;bottom:-14px}
   .ab2__band::after{top:8px;bottom:8px}   /* Glas bleibt innerhalb der Linien oben und unten (Rahmen des Bands) */
 
   /* Leiste unten etwas flacher (vorher 64 px Tap-Fläche + Rand) */
@@ -1872,4 +1882,63 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .svc--link .glass-tile .btn{margin-top:9px}
   /* Ablauf-Karten mit Link: Link direkt unter den Stichpunkten, gleicher Abstand wie Nummer → Titel → Text */
   .process--glass-long .process__link{margin-top:0;padding-top:var(--proc-link-gap,10px)}
+}
+
+/* ==========================================================================
+   Runde 18: mobile Ansicht (bis 760 px)
+   ========================================================================== */
+.only-mobile{display:none}   /* z. B. „ / Oldtimer“ im Schwerpunkt-Titel: passt nur auf dem Handy in eine Zeile */
+@media (max-width:760px){.only-mobile{display:inline}}
+@media (max-width:760px){
+  /* Hero-Bereiche: Online-Termin-Buttons ausblenden (steht hervorgehoben in der Leiste unten). Buttons mit eigenem Anliegen
+     (Schaden melden, Anfrage senden) bleiben. */
+  .hero [data-open-contact]:not([data-anliegen]),.page-hero [data-open-contact]:not([data-anliegen]){display:none}
+  /* Leiste unten: Online-Termin als orange Fläche hervorgehoben (füllt die ganze Zelle) */
+  .infobar__termin{flex:1.45 1 0;padding-inline:8px;background:linear-gradient(180deg,var(--accent-btn),var(--accent-strong));color:var(--on-accent);border-radius:16px}
+  .infobar__termin svg{color:var(--on-accent)}
+
+  /* Footer: Logo mittig; Rechtliches nur Impressum, Datenschutz und „Vertrag widerrufen“ (Pflicht-Schaltfläche, muss ständig sichtbar bleiben).
+     Disclaimer, Widerrufsbelehrung und AGB stehen jetzt im Impressum. */
+  .ft-top{position:relative;flex-direction:column;align-items:center;text-align:center}
+  .ft-logo{margin-inline:auto}
+  .ft-claim{flex:none;min-width:0;order:0}
+  .ft-hiring{order:0;justify-content:center}
+  .ft-up{position:absolute;top:0;right:0;margin:0}   /* Pfeil nach oben bleibt rechts neben dem mittigen Logo */
+  .ft-card{align-items:center}
+  .ft-contact a{justify-content:center}
+  .ft-contact span{text-align:left}
+  .legal li:has(a[href="disclaimer.html"]),.legal li:has(a[href="widerruf.html"]),.legal li:has(a[href="agb.html"]){display:none}
+
+  /* Hamburger-Menü: Unterseiten der Serviceleistungen mit orangem Punkt */
+  .mega__grid a{position:relative;padding-left:18px}
+  .mega__grid a::before{content:"";position:absolute;left:2px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--accent)}
+
+  /* Alle Texte mittig (Hero, Kacheln, freie Texte). Ausnahmen: Rechtstexte, Formulare und Stichpunkt-Listen (Punkte stehen sonst ungleich) */
+  main,.page-hero,.hero,.site-footer,.ft-card,.mbanner{text-align:center}
+  main :is(p,h1,h2,h3,h4,figcaption,address,dd,dt,blockquote){text-align:center}
+  .legal-text,.legal-text :is(p,h2,h3,li),form,form :is(p,label,legend),.fact__bullets,.fact__bullets li,.process__list,.process__list li{text-align:left}
+  .hero__text,.page-hero__body{display:flex;flex-direction:column;align-items:center}
+  .page-hero__actions{justify-content:center}
+
+  /* Hero Startseite: Text höher, gleiche Abstände zwischen Titel, Linie, Unterzeile, Text und Partnern */
+  .hero__frame{grid-template-rows:6px auto minmax(0,1fr)}
+  .hero__text h1{margin:0}
+  .h1-line::after{margin-inline:auto}   /* Linie unter dem Titel mittig wie der Text (alle Köpfe) */
+  .hero__text .h1-line::after{margin-top:calc(.2em + 5px)}
+  .hero__text .hero__sub{margin-top:calc(.55em - 1px)}
+  .hero__text .hero__lead{margin-top:17px}
+  .hero-foot{margin-top:3px}   /* Abstände Punkte → Titel → Linie → Unterzeile → Text → Partner jeweils ca. 18 px (Linie mittig zwischen Titel und Unterzeile) */
+
+  /* Über uns: „Mehr über uns“ dezent wie „Mehr erfahren“ auf den Serviceleistungen (.lk__more) */
+  .ab2__text .btn{background:none;border:0;box-shadow:none;min-height:0;padding:4px 0;font-size:.88rem;font-weight:500;color:var(--muted);text-shadow:none}
+
+  /* Kacheln Schwerpunkte und Weitere Leistungen: Titel etwas kräftiger */
+  .cards--5 .glass-tile h3,.cards--more .glass-tile h3{font-weight:600}
+  /* Kacheln: Symbol → Titel → Text → Button gleich weit (12 px), wie am Desktop */
+  .glass-tile{display:flex;flex-direction:column;align-items:center}
+  .glass-tile h3{min-height:0;display:block;margin-top:-4px}
+  .glass-tile p,.glass-tile__txt{margin:3px 0 0}
+  .glass-tile .btn{margin-top:12px;align-self:center}
+  .process--glass .process__body>.process__more,.process--glass .process__body>.process__list{margin-top:var(--proc-gap-m,13px)}
+  .process--glass-long .process__link{margin-top:0;padding-top:var(--proc-link-gap-m,9px)}
 }

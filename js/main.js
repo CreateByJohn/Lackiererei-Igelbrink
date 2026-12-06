@@ -1064,3 +1064,18 @@
   window.addEventListener('resize', req);
   upd();
 })();
+
+/* Runde 18 (mobil): „Über uns“ auf der Startseite – Kopf (Augenbraue + Überschrift) und Text liegen in einer gemeinsamen Glaskachel.
+   Misst den Abstand von der Augenbraue (minus 14 px Rand) bis zum Text und gibt ihn als --ab-head-h an die Sektion. */
+(function(){
+  var sec=document.getElementById('ueber-uns'); if(!sec) return;
+  var head=sec.querySelector(':scope > .sec-head'), eyebrow=head&&head.querySelector('.eyebrow'), text=sec.querySelector('.ab2__text');
+  if(!head||!eyebrow||!text||!('ResizeObserver' in window)) return;
+  function top(el){var t=0;while(el){t+=el.offsetTop;el=el.offsetParent;}return t;}   /* Layout-Position, unabhängig von Einblend-Animationen */
+  function update(){
+    var h=top(text)-top(eyebrow)+14;
+    sec.style.setProperty('--ab-head-h',Math.round(h)+'px'); sec.classList.add('has-ab-head');
+  }
+  new ResizeObserver(update).observe(head); new ResizeObserver(update).observe(text);
+  window.addEventListener('resize',update,{passive:true}); update();
+})();
