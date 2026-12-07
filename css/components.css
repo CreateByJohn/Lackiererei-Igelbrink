@@ -141,7 +141,7 @@
    .svc und .svc__media reichen die Zeilen durch, die Glas-Kachel liegt im Fluss unten auf dem Bild (Zeilen 2–4), Foto, Verlauf und Logo-Fuß
    bleiben absolut darunter. So stehen Titel, Text und Button jeder Kartenreihe auf einer Linie, die Bildfläche folgt dem Seitenverhältnis. */
 .cards,.tiles{grid-auto-rows:auto}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;--rg:22px}
 .svc{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;grid-template-columns:minmax(0,1fr);min-width:0}
 
 .svc__media{overflow:hidden;width:100%;aspect-ratio:3/4;max-height:600px;align-self:stretch;
@@ -180,7 +180,7 @@
 .cards--5 .svc__media{border-radius:var(--radius)}
 /* Runde 7: ab 1100 px alle fünf in einer Reihe (schmale Hochformat-Kacheln, Glas-Kachel und Button kompakter), darunter 2 + 2 + 1 */
 @media (min-width:1100px){
-  .cards--5{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .cards--5{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;--rg:14px}
   .cards--5 .glass-tile{margin:0 10px 10px;padding:28px 12px 14px}
   .cards--5 .glass-tile .btn--small{font-size:.78rem;padding:7px 12px}
 }
@@ -395,7 +395,7 @@ html:has(.contact[open]){overflow:hidden}   /* Seite dahinter scrollt nicht mit 
 @media (max-width:760px){
   .nav-actions .btn,.nav-actions .nav-tel{display:none}
   /* Runde 7: Pille als 3-Spalten-Raster, Logo mittig, Menü-Button rechts als Hamburger (3 Striche, wird zum X), „Menü“ nur für Screenreader */
-  .site-nav{display:grid;grid-template-columns:var(--tap) minmax(0,1fr) var(--tap);padding:8px 10px}
+  .site-nav{display:grid;grid-template-columns:var(--tap) minmax(0,1fr) var(--tap);padding:8px 10px;--nav-glass:rgba(255,255,255,.8)}
   .site-nav .brand{grid-column:2;justify-self:center}
   .site-nav .nav-actions{grid-column:3;justify-self:end}
   .burger{position:relative;display:grid;place-items:center;width:var(--tap);height:var(--tap);padding:0;border:0;border-radius:50%;background:var(--burger-bg)}
@@ -496,7 +496,7 @@ html:has(.contact[open]){overflow:hidden}   /* Seite dahinter scrollt nicht mit 
 /* Beschriftung gut lesbar: Text-Schrift, keine Versalien, kein Sperrsatz. Dass sich ein Zertifikat öffnet, zeigen Zoom-Cursor und aria-label. */
 .mq-item__name{font-family:var(--f-body);font-weight:600;font-size:1.08rem;line-height:1.3;letter-spacing:0;text-transform:none;text-align:center;color:var(--heading);text-wrap:balance}
 @media (max-width:760px){
-  :root{--mq-w:140px;--mq-h:108px}
+  :root{--mq-w:140px;--mq-h:108px;--head-pad-b:calc(var(--fab-h) + 104px);--fab-h:52px}
   .mq-item__name{font-size:1rem}
 }
 /* Geräte ohne Hover (Touch): Farbe immer sichtbar, sonst bliebe alles grau */
@@ -641,7 +641,7 @@ html:has(.contact[open]){overflow:hidden}   /* Seite dahinter scrollt nicht mit 
 .page-hero__frame::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad-page-hero)}
 .page-hero__body{width:100%;padding:0 var(--hero-pad-l);   /* Runde 7b: Text auf der Inhaltskante (--wrap-wide), wie auf der Startseite */
   display:grid;justify-items:start;gap:18px;color:var(--on-image)}
-.page-hero h1{max-width:20em}
+.page-hero h1{max-width:20em;hyphens:manual}
 .page-hero__lead{max-width:62ch;line-height:1.6;color:var(--on-image-muted)}
 .page-hero__lead strong{color:var(--on-image);font-weight:600}
 .page-hero .eyebrow{color:var(--accent-on-image);margin-bottom:-8px}   /* Leistungsname über der Überschrift, helles Orange direkt auf dem Foto-Verlauf */
@@ -656,7 +656,7 @@ html:has(.contact[open]){overflow:hidden}   /* Seite dahinter scrollt nicht mit 
 
 /* ---------- Leistungs-Karten ohne Aufklappen (service.html) ----------
    Gleiche Optik wie die Schwerpunkt-Klappkarten, nur Bild mit Glas-Kachel und Link. */
-.cards--4{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cards--4{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;--tile-est:255px;--rg:18px}
 .svc--link .svc__media{border-radius:var(--radius);cursor:default}
 
 /* ---------- Galerie .steps (Arbeitsschritte, Bilderreihen) ----------
@@ -777,11 +777,9 @@ html:has(.lightbox[open]){overflow:hidden}
 .pnav__card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-md)}
 .pnav__card picture{grid-row:1/-1}
 .pnav__card span{grid-row:1/-1;display:grid;grid-template-rows:subgrid;row-gap:4px;align-self:stretch}
-.pnav__card small{align-self:end}
-.pnav__card strong{align-self:start}
-.pnav__card small{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-strong)}
+.pnav__card small{align-self:end;display:inline-flex;gap:8px;font-family:var(--f-display);font-weight:700;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-strong);align-items:center}
+.pnav__card strong{align-self:start;font-family:var(--f-display);font-weight:700;font-size:1.5rem;line-height:1.1;color:var(--heading)}
 .pnav__card--next small{justify-content:flex-end}
-.pnav__card strong{font-family:var(--f-display);font-weight:700;font-size:1.5rem;line-height:1.1;color:var(--heading)}
 /* Pfeile wie bei .btn: zwei Kanten eines gedrehten Quadrats */
 .pnav__back::before,.pnav__card--prev small::before,.pnav__card--next small::after{content:"";flex:none;width:.55em;height:.55em;
   border-top:2.5px solid currentColor;border-right:2.5px solid currentColor}
@@ -868,7 +866,7 @@ html:has(.lightbox[open]){overflow:hidden}
 /* ---------- Prozess „Versicherungsschaden“ (.process, wiederverwendbar: Startseite und unfallinstandsetzung.html) ----------
    Geordnete Liste, die Nummer setzt der CSS-Zähler in den Kreis an der Kante zwischen Bild und Text.
    5 Spalten, ab 1100 px 3 (3 + 2), ab 640 px einspaltig mit Bild links. */
-.process{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--process-gap);counter-reset:process}
+.process{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--process-gap);counter-reset:process;--rg:var(--process-gap)}
 /* Runde 7b: Subgrid, je Karte 3 Zeilen Bild | Titel | Text: Titel und Text jeder Reihe auf einer Linie, Karten gleich hoch */
 .process__step{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;min-width:0;overflow:hidden;background:var(--surface);border-radius:var(--radius);box-shadow:var(--sh-2);counter-increment:process}
 .process__media{grid-row:1;overflow:hidden;aspect-ratio:4/3;background:var(--grad-ph)}
@@ -878,7 +876,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .process__body>:not(h3){grid-row:2;margin-top:var(--card-title-gap)}
 .process__body::before{content:counter(process);position:absolute;left:16px;top:calc(var(--process-badge) / -2);display:grid;place-items:center;
   width:var(--process-badge);height:var(--process-badge);border-radius:50%;background:var(--accent-strong);color:var(--on-accent);
-  font-family:var(--f-display);font-weight:700;font-size:1.35rem;line-height:1;box-shadow:0 0 0 4px var(--surface),var(--sh-2)}
+  font-family:var(--f-display);font-weight:700;font-size:1.35rem;line-height:1;box-shadow:0 0 0 4px var(--surface),var(--sh-2);z-index:2}
 .process__body h3{color:var(--heading);hyphens:manual;-webkit-hyphens:manual}   /* lange Wörter mit &shy; im HTML */
 .process__body p{color:var(--fg-soft);line-height:1.5}
 .process__cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(24px,3vw,36px)}
@@ -973,14 +971,12 @@ html:has(.lightbox[open]){overflow:hidden}
 /* ---------- ueber-uns.html: Team, Betrieb in Bildern, Angebot, Karriere-Kasten, FAQ ---------- */
 /* Bildkacheln: eine Komponente für alles mit Bild (.svc.svc--link wie Schwerpunkte und service.html) = Foto, Navy-Fuß, Glaskachel mit Symbol,
    Titel, Kurztext, ggf. Button. Unterschiede nur über das Seitenverhältnis: Team (--tile-portrait), Betrieb in Bildern (--tile-pic). */
-.tiles{display:grid;gap:22px}
-.tiles--2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-inline:auto}
+.tiles{display:grid;gap:22px;--rg:22px}
+.tiles--2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-inline:auto;--tile-est:160px}
 .svc--portrait .svc__media{aspect-ratio:var(--tile-portrait)}
 .svc--portrait .svc__img img{object-position:50% 20%}
 /* Platzhalter-Kachel (Foto folgt): großes Symbol, helle Glaskachel */
-.cards--4 .svc--link .glass-tile p{font-size:.92rem}
-.cards--4{--tile-est:255px}   /* Runde 7b: Glas-Kachel mit Kurztext ist höher (siehe .svc__media::before) */
-.tiles--2{--tile-est:160px}
+.cards--4 .svc--link .glass-tile p{font-size:.92rem}   /* Runde 7b: Glas-Kachel mit Kurztext ist höher (siehe .svc__media::before) */
 /* Infoboxen: eine Komponente (.fact), gleiche Höhe je Reihe, Symbol oben links, Titel, Text, Hinweis unten, orange Oberkante */
 /* Runde 7b: gleich hoch je Reihe über Subgrid (.fact), Innenabstand und Lücke über Tokens wie alle Infoboxen */
 .facts--even .fact>span:not([class]){font-size:.98rem;line-height:1.5}
@@ -1045,8 +1041,7 @@ html:has(.lightbox[open]){overflow:hidden}
    Den Verlauf liefert hier ::after (oben), .wm trägt nur das Logo. Die Glaskachel rückt über das Logo. */
 .svc__media .wm{background:var(--foot-logo) no-repeat center bottom var(--foot-logo-gap)/var(--foot-logo-w) auto}
 .svc__media .glass-tile{margin-bottom:calc(var(--foot-logo-gap) + var(--foot-logo-h) + 14px)}   /* Runde 7b: Kachel im Fluss, Abstand statt bottom */
-/* Kleine Bilder (Prozess-Karten, Galerien): kleineres Logo */
-.process__body::before{z-index:2}   /* Nummernkreis liegt über dem Bildfuß der Prozess-Karten */
+/* Kleine Bilder (Prozess-Karten, Galerien): kleineres Logo */   /* Nummernkreis liegt über dem Bildfuß der Prozess-Karten */
 .process__media .wm,.steps__item .wm{--foot-logo-w:68px;--foot-logo-h:18px;--foot-logo-gap:10px;--foot-h:70%}
 /* Galerie: Fuß folgt den runden Ecken des Bildes, die Lupe bleibt über dem Fuß */
 .steps__item .wm{border-radius:0 0 var(--radius-tile) var(--radius-tile)}
@@ -1070,16 +1065,15 @@ html:has(.lightbox[open]){overflow:hidden}
    ohne JS springt der Link zu #inhalt. Ab 60 px Scrollen ausgeblendet (html.is-scrolled). */   /* Runde 8: Spur der Linie */   /* laufender Strich */
 @media (max-width:760px){
   .hero__dots{right:auto;left:50%;translate:-50% 0;top:calc(var(--hdr) + 8px);bottom:auto}
-  .hero__dot{width:32px}   /* Startseite: zu wenig Platz neben Text und Slider-Anzeige */   /* über der Info-Leiste */
-  :root{--head-pad-b:calc(var(--fab-h) + 104px)}   /* Kopf-Text endet über Scroll-Hinweis und Info-Leiste (alle Köpfe gleich) */
+  .hero__dot{width:32px}   /* Startseite: zu wenig Platz neben Text und Slider-Anzeige */   /* über der Info-Leiste */   /* Kopf-Text endet über Scroll-Hinweis und Info-Leiste (alle Köpfe gleich) */
 }
 
 /* ---------- Leistungsübersicht (service.html): Querkarten .lk ----------
    Bild im linken Drittel (füllt die Kartenhöhe), rechts Symbol + Titel, Was / Warum / Buchen als <dl>, darunter zwei Aktionen.
    2 Spalten, bis 1100 px eine, bis 560 px Bild oben (16:9) und Begriffe über dem Text. */
 .lk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--card-gap)}
-.lk{display:grid;border-radius:var(--radius)}
-.lk__img{background:var(--grad-ph)}
+.lk{display:grid;border-radius:var(--radius);isolation:auto}
+.lk__img{background:var(--grad-ph);isolation:isolate}
 .lk__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lk__body{display:flex;flex-direction:column}
 .lk__body h3{display:flex;align-items:center;gap:10px;margin:0;color:var(--heading)}
@@ -1156,7 +1150,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .chips{margin:0;padding:0;border:0;min-width:0}
 .chips legend{padding:0;margin-bottom:6px;font-weight:600;font-size:.95rem}
 .chips__hint{margin:0 0 10px;font-size:.88rem;color:var(--muted)}
-.chips__grid{flex-wrap:wrap}
+.chips__grid{flex-wrap:wrap;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
 .chips .field__error{margin-top:10px}
 .chip-opt{position:relative}
 .field .chip-opt input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
@@ -1192,12 +1186,7 @@ html:has(.lightbox[open]){overflow:hidden}
    Eine Zeilenlücke im Raster bliebe dabei auch zwischen leeren Teilzeilen stehen (z. B. Kachel ohne Kurztext: Titel und Button rückten 14 px auseinander).
    Deshalb: keine Zeilenlücke, der Abstand zwischen zwei Kartenreihen ist der untere Außenabstand der Karte (--rg), das Raster zieht ihn unten wieder ab
    (--rg-out = eigener Abstand nach unten). Die Spaltenlücke bleibt wie bisher. */
-.cards{--rg:22px}
-.cards--4{--rg:18px}
-.tiles{--rg:22px}
 .facts,.lk-list,.rvx__grid,.pnav__cards,.flow{--rg:var(--card-gap)}
-.process{--rg:var(--process-gap)}
-@media (min-width:1100px){.cards--5{--rg:14px}}
 .cards,.tiles,.facts,.process,.lk-list,.rvx__grid,.pnav__cards,.flow{row-gap:0;margin-bottom:calc(var(--rg-out,0px) - var(--rg))}
 .cards>.svc,.tiles>.svc,.facts>li,.process>li,.lk-list>.lk,.rvx__grid>.q,.pnav__cards>.pnav__card,.flow>li{margin-bottom:var(--rg)}
 
@@ -1251,7 +1240,7 @@ html:has(.lightbox[open]){overflow:hidden}
 /* ---------- Runde 9: Seitenköpfe der Unterseiten ---------- */
 /* Text in einer Spalte von max. ca. 30 % der Breite (--page-hero-col), Navy-Verlauf von links (tokens.css --grad-page-hero) */
 .page-hero__body>*,.page-hero .page-hero__body>h1{max-width:var(--page-hero-col)}
-.page-hero h1{font-size:calc(clamp(2rem,2.9vw,2.9rem) * var(--h-scale));hyphens:manual}
+.page-hero h1{font-size:calc(clamp(2rem,2.9vw,2.9rem) * var(--h-scale))}
 .page-hero__lead{font-size:clamp(1rem,1.1vw,1.08rem)}
 @media (max-width:980px){.page-hero__body>*,.page-hero .page-hero__body>h1{max-width:62ch}.page-hero h1{font-size:calc(clamp(2rem,6vw,2.8rem) * var(--h-scale))}}
 
@@ -1362,7 +1351,7 @@ html:has(.pick[open]){overflow:hidden}
 
 /* Galerie „Unser Betrieb in Bildern“ (Über uns): Raster mit 3D-Scroll-Reveal (js/main.js „Galerie-Reveal“, ersetzt .hgal).
    --rv: 0 = Startlage im Raum (gedreht, versetzt, nach hinten, unsichtbar), 1 = an seinem Platz. Ohne .is-on (kein JS, reduzierte Bewegung) einfach das Raster. */
-.reveal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--hgal-gap);perspective-origin:50% 30%}
+.reveal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--hgal-gap);perspective-origin:50% 30%;perspective:none}
 .reveal__item{min-width:0}
 .reveal__fig{position:relative;overflow:hidden;margin:0;aspect-ratio:4/5;border-radius:var(--radius);background:var(--navy);box-shadow:var(--sh-2)}
 .reveal__fig img{width:100%;height:100%;object-fit:cover}
@@ -1407,7 +1396,7 @@ html:has(.pick[open]){overflow:hidden}
 
 /* Online-Termin, „Gewünschte Leistungen“ (Dialog auf allen Seiten und online-termin.html): Raster mit gleich breiten Feldern statt frei umbrechender Pillen.
    Spaltenzahl ergibt sich aus der Breite (mind. 250 px je Feld): Dialog und Terminseite zwei bzw. drei Spalten, Handy eine. Alle Felder einer Reihe gleich hoch. */
-.chips__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:8px}
+.chips__grid{display:grid;gap:8px}
 .chip-opt{display:flex}
 .chip-opt span{flex:1;min-width:0;line-height:1.3}
 
@@ -1517,8 +1506,8 @@ html:has(.pick[open]){overflow:hidden}
 
 /* #65 Neues Kacheldesign Leistungskarten (service.html): Foto links mit Rundung, Textfeld rechts davon entkoppelt, IL-Symbol oben rechts.
    Rundungen bleiben (CI). Vorgabe für alle Seiten: DESIGN.md „Kacheln“. */
-.lk{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:12px;overflow:visible;background:none;border-top:0;box-shadow:none;isolation:auto}
-.lk__img{min-height:220px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--sh-2);isolation:isolate}
+.lk{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:12px;overflow:visible;background:none;border-top:0;box-shadow:none}
+.lk__img{min-height:220px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--sh-2)}
 .lk__body{position:relative;gap:8px;padding:22px 64px 20px 24px;background:var(--surface);border-radius:var(--radius);border-top:var(--card-top);box-shadow:var(--sh-2)}
 .lk__body h3{font-size:1.15rem}
 .lk__rows{font-size:.9rem;line-height:1.55}
@@ -1575,19 +1564,19 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 
 /* Runde 13e: Fuß des Startseiten-Kopfs – Stempel „Classic Cars Spezialist“ + Partner-Logos in einer hellen Glasleiste (wie die Navigation).
    Ersetzt die Partner-Leiste unter den Zertifikaten und den früheren Kasten „Classic Cars Spezialist“. Scroll-Hinweis entfällt auf allen Seiten. */
-.hero-foot{position:absolute;left:50%;translate:-50% 0;z-index:4;display:flex;align-items:center}
+.hero-foot{position:absolute;left:50%;translate:-50% 0;z-index:4;display:flex;align-items:center;opacity:.82}
 .stamp{--stamp-accent:#ff6a1f;display:block;flex:none;color:#fff;
-  transition:rotate .45s var(--ease-out),opacity .3s var(--ease-out),scale .45s var(--ease-out)}
+  transition:rotate .45s var(--ease-out),opacity .3s var(--ease-out),scale .45s var(--ease-out);width:clamp(64px,5.2vw,76px);opacity:.72}
 .stamp:hover{rotate:-3deg;scale:1.04}
 .stamp:focus-visible{outline:3px solid var(--accent-2);outline-offset:4px;border-radius:50%}
-.stamp__svg{display:block;width:100%;height:auto}
-.hero-partners{display:flex;align-items:center;border-radius:var(--radius-pill)}
-.hero-partners__label{margin:0;font-family:var(--f-body);font-weight:600;text-transform:uppercase}
+.stamp__svg{display:block;width:100%;height:auto;filter:none;rotate:-9deg;transition:rotate .45s var(--ease-out),scale .45s var(--ease-out)}
+.hero-partners{display:flex;align-items:center;border-radius:var(--radius-pill);-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;background:none;box-shadow:none;gap:clamp(12px,1.4vw,20px)}
+.hero-partners__label{margin:0;font-family:var(--f-body);font-weight:600;text-transform:uppercase;color:rgba(255,255,255,.78);font-size:.74rem;letter-spacing:.16em}
 .hero-partners__list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:clamp(16px,2vw,30px)}
-.hero-partners__list img{display:block;width:auto;transition:filter .25s,opacity .25s}
+.hero-partners__list img{display:block;width:auto;transition:filter .25s,opacity .25s;filter:brightness(0) invert(1);opacity:.72}
 @media (max-width:760px){
-  .hero-foot{position:relative;left:auto;bottom:auto;translate:none;grid-row:3;align-self:start;justify-self:center;justify-content:center;flex-wrap:nowrap;gap:12px;max-width:100%;padding-inline:16px}
-  .hero-partners{border-radius:var(--radius-lg)}
+  .hero-foot{position:relative;left:auto;bottom:auto;translate:none;grid-row:3;align-self:start;justify-self:center;justify-content:center;flex-wrap:nowrap;gap:12px;max-width:100%;padding-inline:16px;margin-top:3px}
+  .hero-partners{border-radius:var(--radius-lg);flex-direction:column;align-items:center}
   .hero-partners__list{gap:14px}
 }
 
@@ -1599,14 +1588,17 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 
 /* Runde 13h: Ablaufkarten „Versicherungsschaden“ (Startseite) nach Ali-Vorlage – Foto füllt die Kachel, darauf unten eine helle Glasfläche,
    Nummer mittig auf deren Oberkante, Titel zentriert, Text darunter, IL-Symbol unten rechts. */
-.process--glass .process__step{display:flex;flex-direction:column;grid-row:auto;background:var(--navy);isolation:isolate}
+.process--glass .process__step{display:flex;flex-direction:column;grid-row:auto;background:var(--navy);isolation:isolate;border-top:0}
 .process--glass .process__media{position:absolute;inset:0;aspect-ratio:auto;z-index:-1}
 .process--glass .process__media .wm{display:none}
-.process--glass .process__media::after{content:"";position:absolute;inset:0}
+.process--glass .process__media::after{content:"";position:absolute;inset:0;background:var(--foot-grad)}
 .process--glass .process__body{display:flex;flex-direction:column;align-items:stretch;margin:clamp(130px,11vw,170px) 10px 10px;
-  padding:calc(var(--process-badge) / 2 + 16px) 16px 46px}
+  padding:calc(var(--process-badge) / 2 + 16px) 16px 46px;
+  -webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);flex:1;margin-top:clamp(170px,14vw,210px);
+  border-color:rgba(255,255,255,.5);color:var(--on-image);text-shadow:0 1px 10px rgba(17,23,38,.55);
+  background:linear-gradient(var(--glass-row),var(--glass-row)),var(--glass-tile-tint);box-shadow:var(--sh-glass)}
 .process--glass .process__body::before{left:50%;translate:-50% 0}
-.process--glass .process__body>h3{text-align:center;margin:0}
+.process--glass .process__body>h3{text-align:center;margin:0;color:var(--white);min-height:calc(2 * 1.25em);display:flex;flex-direction:column;align-items:center;font-size:clamp(1.12rem,1.5vw,1.38rem);font-weight:400;letter-spacing:.005em}
 .process--glass .process__body>:not(h3){margin-top:10px}
 .process--glass .process__body p{font-size:.9rem;line-height:1.5;color:var(--fg)}
 .process--glass .process__mark{position:absolute;right:14px;bottom:14px;width:30px;height:auto;margin:0!important}
@@ -1615,25 +1607,22 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .process--glass{grid-template-columns:minmax(0,1fr)}
   .process--glass .process__step{grid-template-columns:none;min-height:0}
   .process--glass .process__media{min-height:0}
-  .process--glass .process__body{display:flex}
+  .process--glass .process__body{display:flex;padding-top:calc(var(--process-badge) / 2 + 14px)}
 }
 
 /* Runde 13h: Marko-Banner – Titel als dezente Textzeile unter Markos Bild (vorher Pillen unter dem Kommentar) */
-.mbanner__pic--cut{display:flex;flex-direction:column;align-items:center}
-.mbanner__cred{text-align:center;line-height:1.5;letter-spacing:.02em}
+.mbanner__pic--cut{display:flex;flex-direction:column;align-items:center;width:min(470px,100%);margin-top:28px;position:relative}
+.mbanner__cred{text-align:center;line-height:1.5;letter-spacing:.02em;z-index:2;margin-top:-58px;text-shadow:0 1px 8px rgba(8,12,24,.7);position:absolute;left:-60px;right:-60px;bottom:0;padding:44px 12px 18px;
+  display:flex;justify-content:center;gap:2px 0;font-size:.84rem;color:rgba(255,255,255,.84);
+  background:linear-gradient(180deg,rgba(22,30,49,0) 0%,rgba(22,30,49,.78) 55%,rgba(22,30,49,.9) 100%)}
 .mbanner__cred span[aria-hidden]{opacity:.6}
-.process--glass .process__step{border-top:0}
 .process--glass .process__step::before,.process--glass .process__step::after{display:none}
 
 /* Runde 13h: Fuß des Startseiten-Kopfs deutlich dezenter – keine Glas-Pille mehr, „Partner“ und Logos in Weiß direkt auf dem Bild, tiefer gesetzt;
    Stempel kleiner und zurückgenommen. Glasurit als weiße Strichfassung (08-partner-glasurit-weiss), HBC/Timemax per Filter weiß. */
-.hero-foot{bottom:clamp(12px,2.2vh,22px);gap:clamp(12px,1.4vw,18px);opacity:.82}
-.stamp{width:clamp(64px,5.2vw,76px);opacity:.72}
+.hero-foot{bottom:clamp(12px,2.2vh,22px);gap:clamp(12px,1.4vw,18px)}
 .stamp:hover{opacity:.95}
-.stamp__svg{filter:none}
-.hero-partners{padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;gap:clamp(12px,1.4vw,20px)}
-.hero-partners__label{color:rgba(255,255,255,.78)}
-.hero-partners__list img{filter:brightness(0) invert(1);opacity:.72}
+.hero-partners{border:0}
 .hero-partners__list li:first-child img{filter:none;height:30px}
 .hero-partners__list li:hover img{filter:brightness(0) invert(1);opacity:1}
 .hero-partners__list li:first-child:hover img{filter:none}
@@ -1647,8 +1636,6 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 /* Runde 13i: Glas-Kacheln Versicherungsschaden – Stichpunkte statt Fließtext, Glasfläche mit radialem Verlauf (unten deckender, oben durchsichtiger),
    Fläche tiefer angesetzt, damit mehr vom Foto sichtbar bleibt. */
 .process--glass .process__step{min-height:clamp(440px,34vw,500px)}
-.process--glass .process__body{flex:1;margin-top:clamp(170px,14vw,210px);
-  border-color:rgba(255,255,255,.5)}
 .process__list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
 .process__list li{position:relative;padding-left:16px;font-size:.88rem;line-height:1.4;color:var(--fg)}
 .process__list li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
@@ -1659,10 +1646,7 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 
 /* Runde 13j: Textfeld der Versicherungs-Kacheln im Glas-Look der Schwerpunkte (.glass-tile): dunkel getöntes Milchglas, helle Kante, weiße Schrift.
    Titelzeile immer zwei Zeilen hoch, damit die Stichpunkte in allen Kacheln auf gleicher Höhe beginnen. */
-.process--glass .process__body{border:0;border-radius:var(--radius-tile);color:var(--on-image);text-shadow:0 1px 10px rgba(17,23,38,.55);
-  background:linear-gradient(var(--glass-row),var(--glass-row)),var(--glass-tile-tint);box-shadow:var(--sh-glass);
-  -webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3)}
-.process--glass .process__body>h3{color:var(--white);min-height:calc(2 * 1.25em);display:flex}
+.process--glass .process__body{border:0;border-radius:var(--radius-tile)}
 .process--glass .process__list{margin-top:14px}
 .process--glass .process__list li{color:var(--on-glass-muted)}
 .process--glass .process__list li::before{top:.58em}
@@ -1671,7 +1655,6 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 /* Runde 13j: Schwerpunkte – kurzer Satz unter dem Titel, Titel höher (nicht mehr senkrecht mittig in einer drei Zeilen hohen Zeile) */
 .glass-tile__txt{grid-row:2;margin:8px 0 0;font-size:.86rem!important;line-height:1.45;color:var(--on-glass-muted);text-wrap:balance}
 @media (min-width:1100px){.cards--5 .svc__media{aspect-ratio:3/4.25}}
-.process--glass .process__body>h3{flex-direction:column;align-items:center}
 @media (min-width:1100px){.cards--5 #svc-title-5 .nowrap{font-size:.92em}}
 
 /* Runde 13k: Titel in allen drei Kachelreihen der Startseite oben bündig auf einer Ebene; Titelzeile zwei Zeilen hoch,
@@ -1679,44 +1662,35 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 .cards--more .glass-tile{align-content:start}
 .process--glass .process__body>h3{justify-content:flex-start}
 /* Blauer Verlauf nach unten wie auf den Schwerpunkt-Karten (--foot-grad) */
-.process--glass .process__media::after{background:var(--foot-grad)}
 
 /* Runde 13l: Schwerpunkte und Weitere Leistungen wieder wie vorher – einzeilige Titel senkrecht mittig in der zwei Zeilen hohen Titelzeile */
 .cards--5 .glass-tile h3,.cards--more .glass-tile h3{align-self:stretch;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:calc(2 * 1.22em)}
 @media (min-width:1100px){.cards--more .glass-tile h3{display:flex;min-height:calc(2 * 1.22em)}}
 /* Versicherungsschaden: Titel so groß wie bei den Schwerpunkten (Anordnung unverändert) */
-.process--glass .process__body>h3{font-size:clamp(1.12rem,1.5vw,1.38rem);line-height:1.22;font-weight:400;letter-spacing:.005em}
+.process--glass .process__body>h3{line-height:1.22}
 
 /* Runde 13m: Unfallinstandsetzung „In drei Schritten“ im Glas-Aufbau der Startseite – längere Listen, deshalb ohne feste Mindesthöhe */
 .process--glass-long{grid-template-columns:repeat(3,minmax(0,1fr))}
 .process--glass-long .process__step{min-height:0}
 .process--glass-long .process__body{margin-top:clamp(190px,16vw,230px)}
-.process--glass-long .process__more{margin-top:14px;height:auto}
+.process--glass-long .process__more{margin-top:14px;height:auto;flex:1;display:flex;flex-direction:column}
 .process--glass-long .fact__bullets{color:var(--on-glass-muted);font-size:.9rem;gap:7px}
 .process--glass-long .fact__bullets li::before{top:.55em;width:6px;height:6px}
-.process--glass-long .process__link{color:var(--white);padding-top:14px;padding-bottom:4px}
+.process--glass-long .process__link{color:var(--white);padding-top:14px;padding-bottom:4px;margin-top:auto}
 .process--glass-long .process__link:hover{color:var(--accent-2)}
 @media (max-width:900px){.process--glass-long{grid-template-columns:minmax(0,1fr);max-width:560px}}
-.process--glass-long .process__more{flex:1;display:flex;flex-direction:column}
-.process--glass-long .process__link{margin-top:auto}
 
 /* Runde 13m: Marko-Banner – Titelzeile etwas größer und heller, alles nebeneinander; Marko rutscht nach unten und leicht größer,
    die Zeile liegt auf dem ausgeblendeten unteren Bildrand, damit zwischen Marko und Text kaum Hintergrund bleibt. */
-.mbanner__pic--cut{width:min(470px,100%);margin-top:28px}
-.mbanner__cred{margin-top:-58px;text-shadow:0 1px 8px rgba(8,12,24,.7)}
 @media (max-width:1180px){.mbanner__cred{flex-wrap:wrap;white-space:normal;max-width:100%}}
 @media (max-width:820px){.mbanner__pic--cut{width:min(360px,88%)}.mbanner__cred{margin-top:-46px}}
-.mbanner__pic--cut{position:relative}
-.mbanner__cred{position:absolute;left:-60px;right:-60px;bottom:0;margin:0;padding:44px 12px 18px;z-index:2;
-  display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0;white-space:normal;font-size:.84rem;color:rgba(255,255,255,.84);
-  background:linear-gradient(180deg,rgba(22,30,49,0) 0%,rgba(22,30,49,.78) 55%,rgba(22,30,49,.9) 100%)}
+.mbanner__cred{margin:0;flex-wrap:wrap;white-space:normal}
 .mbanner__cred>span{white-space:nowrap}
 @media (max-width:1180px){.mbanner__cred{left:-20px;right:-20px}}
 @media (max-width:820px){.mbanner__cred{left:-16px;right:-16px;margin:0;padding-top:36px}}
 .mbanner__cred>span[aria-hidden]{margin:0 .5em;opacity:.6}
 
 /* Runde 13m: Startseiten-Kopf – „Partner“ etwas größer, kleine Hinweise beim Überfahren (und bei Tastatur-Fokus) über Stempel und Logos */
-.hero-partners__label{font-size:.74rem;letter-spacing:.16em}
 .hero-foot [data-tip]{position:relative;outline:none}
 .hero-foot [data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 4px;z-index:6;
   padding:7px 12px;border-radius:10px;background:rgba(17,23,38,.92);color:#fff;font:500 .78rem/1.35 var(--f-body);letter-spacing:0;text-transform:none;
@@ -1725,12 +1699,10 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 .hero-foot li[data-tip]:focus-visible img{opacity:1}   /* Stempel ist schräg gestellt, Hinweis bleibt waagerecht */
 @media (hover:none){.hero-foot [data-tip]::after{display:none}}
 .stamp{rotate:none!important;scale:1!important}
-.stamp__svg{rotate:-9deg;transition:rotate .45s var(--ease-out),scale .45s var(--ease-out)}
 .stamp:hover .stamp__svg{rotate:-3deg;scale:1.04}
 .stamp[data-tip]::after{rotate:none}
 
 /* Runde 13n: Galerie „Unser Betrieb in Bildern“ – flüssiges Einblenden statt 3D-Lerp (js/main.js Galerie-Reveal) */
-.reveal{perspective:none}
 .reveal.is-on .reveal__item{opacity:1;transform:none;will-change:auto}
 .reveal.is-fade .reveal__item{opacity:0;translate:0 48px;scale:.97;
   transition:opacity .8s cubic-bezier(.22,.61,.36,1),translate .9s cubic-bezier(.22,.61,.36,1),scale .9s cubic-bezier(.22,.61,.36,1)!important;
@@ -1786,29 +1758,25 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .sec-head__lead,.sec-head>p:not(.eyebrow){margin-top:6px}
   /* Über uns: Kopf und Text in EINER Kachel. js/main.js misst die Höhe des Kopfs ab der Augenbraue (--ab-head-h); die Kachel des Texts
      reicht dann nach oben bis über die Augenbraue. Ohne JS: zwei aneinanderstoßende Teile (Kopf oben rund, Text unten rund). */
-  #ueber-uns>.sec-head{margin-bottom:0;padding-bottom:16px}
+  #ueber-uns>.sec-head{margin-bottom:0;padding-bottom:16px;z-index:1}
   #ueber-uns>.sec-head::after{bottom:0;border-radius:var(--radius-tile) var(--radius-tile) 0 0;box-shadow:inset 1px 1px 0 var(--glass-white-line),inset -1px 0 0 var(--glass-white-line)}
   .ab2__text{padding-top:4px}
   .ab2__text::after{top:0;bottom:-16px;border-radius:0 0 var(--radius-tile) var(--radius-tile);box-shadow:inset 1px -1px 0 var(--glass-white-line),inset -1px 0 0 var(--glass-white-line),0 10px 24px -14px rgba(22,30,49,.28)}
-  #ueber-uns.has-ab-head>.sec-head::after{content:none}
-  #ueber-uns>.sec-head{z-index:1}   /* Augenbraue und Überschrift liegen über der gemeinsamen Glaskachel des Texts */
+  #ueber-uns.has-ab-head>.sec-head::after{content:none}   /* Augenbraue und Überschrift liegen über der gemeinsamen Glaskachel des Texts */
   #ueber-uns.has-ab-head .ab2__text::after{border-radius:var(--radius-tile);box-shadow:inset 0 0 0 1px var(--glass-white-line),0 10px 24px -14px rgba(22,30,49,.28)}
   .more::after{top:-14px;bottom:-14px}
   .ab2__band::after{top:8px;bottom:8px}   /* Glas bleibt innerhalb der Linien oben und unten (Rahmen des Bands) */
 
   /* Leiste unten etwas flacher (vorher 64 px Tap-Fläche + Rand) */
-  :root{--fab-h:52px}
   .infobar{padding:4px}
   .infobar__item{gap:2px;padding:4px}
   .infobar__item svg{width:20px;height:20px}
   /* Navigationsleiste etwas weniger durchsichtig (Desktop: .58) */
-  .site-nav{--nav-glass:rgba(255,255,255,.8)}
   /* Footer: Kacheln Anfahrt (Route planen) und Kontakt ausblenden, beides steht schon in der Leiste unten */
   .ft-card:has(#ft-adresse),.ft-card:has(#ft-kontakt){display:none}
 }
 @media (max-width:640px){
   /* Versicherungsschaden: Nummer mittig auf der Oberkante der Glasfläche (wie Desktop), gleiche Abstände in allen Karten */
-  .process--glass .process__body{padding-top:calc(var(--process-badge) / 2 + 14px)}
   .process--glass .process__body::before{position:absolute;left:50%;top:calc(var(--process-badge) / -2);translate:-50% 0;
     width:var(--process-badge);height:var(--process-badge);margin:0;font-size:1.2rem}
   .process--glass .process__body>h3{min-height:0;justify-content:center}
@@ -1912,14 +1880,13 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .h1-line::after{margin-inline:auto}   /* Linie unter dem Titel mittig wie der Text (alle Köpfe) */
   .hero__text .h1-line::after{margin-top:calc(.2em + 5px)}
   .hero__text .hero__sub{margin-top:calc(.55em - 1px)}
-  .hero__text .hero__lead{margin-top:17px}
-  .hero-foot{margin-top:3px}   /* Abstände Punkte → Titel → Linie → Unterzeile → Text → Partner jeweils ca. 18 px (Linie mittig zwischen Titel und Unterzeile) */
+  .hero__text .hero__lead{margin-top:17px}   /* Abstände Punkte → Titel → Linie → Unterzeile → Text → Partner jeweils ca. 18 px (Linie mittig zwischen Titel und Unterzeile) */
 
   /* Hero Startseite: „Partner“ über den drei Logos mit feinem Strich darunter, Stempel rechts daneben (wie am Desktop) */
-  .hero-partners{flex-direction:column;align-items:center;gap:8px}
+  .hero-partners{gap:8px}
   .hero-partners__label{padding:0 4px 6px;border-bottom:1px solid rgba(255,255,255,.32);min-width:100%;text-align:center}
   /* Über uns: „Mehr über uns“ dezent wie „Mehr erfahren“ auf den Serviceleistungen (.lk__more) */
-  .ab2__text .btn{background:none;border:0;box-shadow:none;min-height:0;padding:4px 0;font-size:.88rem;font-weight:500;color:var(--muted);text-shadow:none}
+  .ab2__text .btn{background:none;border:0;box-shadow:none;min-height:0;padding:4px 0;font-size:.88rem;font-weight:500;color:var(--muted);text-shadow:none;overflow:visible;margin-top:26px}
 
   /* Kacheln Schwerpunkte und Weitere Leistungen: Titel etwas kräftiger */
   .cards--5 .glass-tile h3,.cards--more .glass-tile h3{font-weight:600;display:block;min-height:0;align-self:auto}   /* block statt Spalten-Flex (ältere Regel), sonst bricht „ / Oldtimer“ als eigenes Element um */
@@ -1950,7 +1917,6 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .more::before{top:0}
 
   /* Dezente orange Trennlinie über „Mehr …“-Links in Textkacheln (Über uns, Serviceleistungen, Ablauf Unfallinstandsetzung) */
-  .ab2__text .btn{overflow:visible;margin-top:26px}
   .ab2__text .btn::before,.lk__actions::before,.process--glass-long .process__link::before{
     content:"";position:absolute;left:50%;width:min(240px,70%);height:1px;translate:-50% 0;transform:none;z-index:0;
     background:linear-gradient(90deg,transparent,var(--accent) 25%,var(--accent) 75%,transparent);opacity:.65}
@@ -1959,8 +1925,7 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .lk__body{padding:46px 22px 20px;text-align:center}
   .lk__body h3{justify-content:center}
   .lk__mark{top:18px;right:18px}
-  .lk__actions{display:flex;justify-content:center;text-align:center}
-  .lk__actions{position:relative;padding-top:16px;margin-top:6px}
+  .lk__actions{display:flex;justify-content:center;text-align:center;position:relative;padding-top:16px;margin-top:6px}
   .lk__actions::before{top:0}
   .process--glass-long .process__link{position:relative;margin-top:14px;padding-top:14px;text-align:center;align-self:stretch}
   .process--glass-long .process__link::before{top:0}
