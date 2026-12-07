@@ -59,10 +59,6 @@
   --error:#b42318;
   --error-soft:#fdecea;
 
-  /* Entwurfs-Hinweis (gelb) */
-  --note:#fff4d6;
-  --note-fg:#5a4300;
-
   /* Bewertungssterne und Skelett-Platzhalter (Kundenstimmen) */
   --star-empty:#c9d0dc;
   --star-on-dark:rgba(255,255,255,.35);
@@ -74,7 +70,6 @@
   --foot-logo-w:104px;       /* Logo 3,86 : 1 */
   --foot-logo-h:27px;
   --foot-logo-gap:16px;      /* Abstand Logo zum unteren Rand */
-  --mute-badge:rgba(17,23,38,.62);   /* Badge „ohne Ton“ auf den Social-Videos */
   --quote-mark:var(--accent-soft);   /* Anführungszeichen der Zitatkarten */
   --avatar:#e3e8f0;
 
@@ -91,6 +86,7 @@
   --glass-chip:rgba(255,255,255,.14);
   --glass-row:rgba(255,255,255,.08);
   --glass-line:rgba(255,255,255,.45);
+  --glass-white-line:rgba(255,255,255,.8);   /* heller Innenrand der weißen Glaskacheln (mobil, Runden 17/18) */
   --glass-line-chip:rgba(255,255,255,.35);
   --glass-line-row:rgba(255,255,255,.16);
   --glass-row-hover:rgba(255,255,255,.2);       /* Leistungsband: helles Glas beim Hover */
@@ -98,20 +94,15 @@
   --glass-btn-light:rgba(31,42,68,.06);         /* Glas-Button auf hellen Flächen */
   --glass-btn-light-line:rgba(31,42,68,.22);
   --glass-tile-tint:rgba(17,23,38,.22); /* leichtere Tönung der Glas-Kacheln auf den Kartenbildern */
-  --glass-tile-light:rgba(255,255,255,.55);   /* helle Glaskachel auf Platzhalter-Kacheln (Foto folgt) */
   --toggle-bg:rgba(255,255,255,.92);
   --logo-tile-bg:#e9edf3;                 /* Grundfläche unter dem unscharfen Logo */
   --glass-logo:rgba(255,255,255,.5);      /* Glasfläche auf den Partner-Kacheln */
   --glass-logo-line:rgba(255,255,255,.75);
-  --logo-light:rgba(255,255,255,.9);      /* Lichtstreifen beim Hover über die Partner-Kachel */
   --logo-dim:brightness(.9) saturate(.8);                                        /* Logo in Ruhe leicht gedämpft … */
-  --logo-lit:brightness(1.1) saturate(1.2) drop-shadow(0 0 12px rgba(255,255,255,.95));  /* … und beim Hover „beleuchtet“ */
   --mq-lit:brightness(1.02) saturate(1.1) drop-shadow(0 0 6px rgba(255,255,255,.35));  /* Karussell: Bild beim Hover leicht aufgehellt */
-  --glass-text:rgba(255,255,255,.8);      /* weißere Glasfläche, wenn Fließtext darauf steht (ECOcert-Kachel) */
   --backdrop:rgba(17,23,38,.62);          /* Hintergrund hinter dem Kontaktformular */
   --shine:rgba(255,255,255,.38);
   --footer-line:rgba(255,255,255,.14);
-  --footer-pill-line:rgba(255,255,255,.28);
   --ft-open:#3ecf8e;                       /* Live-Status: geöffnet */
   --ft-open-glow:rgba(62,207,142,.22);
   --ft-closed:#8a94a8;
@@ -149,7 +140,6 @@
   --sh-btn-hover:0 1px 0 rgba(255,255,255,.35) inset,0 4px 8px rgba(254,80,0,.25),0 18px 32px -8px rgba(254,80,0,.65);
   --sh-btn-active:0 1px 0 rgba(255,255,255,.35) inset,0 2px 6px rgba(254,80,0,.4);
   --sh-glass:inset 0 0 0 1px var(--glass-line-chip),0 12px 30px -12px rgba(0,0,0,.5);
-  --sh-row-hover:0 12px 28px -10px rgba(0,0,0,.45);
   --sh-glass-logo:inset 0 0 0 1px var(--glass-logo-line),0 12px 28px -14px rgba(22,30,49,.45);
   --sh-ico:var(--sh-2),inset 0 0 0 1px var(--line);
   --sh-brand:drop-shadow(0 1px 1px rgba(31,42,68,.30)) drop-shadow(0 3px 8px rgba(31,42,68,.16));   /* Logo in der Navigation */
@@ -194,7 +184,6 @@
 
   /* Leistungs-Karten, Bento, Kontaktformular */
   --seal-w:480px;                           /* maximale Breite des ECOcert-Schilds */
-  --logo-h:clamp(44px,6vw,76px);            /* einheitliche Logo-Höhe auf den Partner-Kacheln */
   --dialog-w:680px;
 
   /* Überschriften im Logo-Blau wie „LACKIERTECHNIK“ */
@@ -225,7 +214,6 @@
   --legal-w:72ch;                           /* Spaltenbreite der Rechtstexte */
   --tile-portrait:4/5;                      /* Über uns: Porträt-Kacheln der Inhaber */
   --tile-pic:5/4;                           /* Über uns: Betrieb in Bildern */
-  --fact-min:178px;                         /* Über uns: Mindesthöhe der Infoboxen */
   /* Projekt-Timeline „Lackstab“ (.steps--rail) und Projekt-Navigation (.pnav) */
   --rail-w:4px;                             /* Breite des Stabs */
   --rail-node:46px;                         /* Knoten mit Schrittnummer */
@@ -270,17 +258,14 @@
   --scrollbar-track:transparent;
   --hero-pad-l:calc((100vw - var(--sbw) - var(--wrap-wide)) / 2);   /* Kopf-Text (Startseite und Seitenköpfe): linke Kante = Inhaltskante (Runde 7b, vorher clamp(20px,5.5vw,96px)) */
   --hero-pad-r:clamp(20px,4vw,64px);
-  --hint-gap:clamp(18px,4vh,36px);          /* Scroll-Hinweis: Abstand zum unteren Rand des Kopfs */
   --hint-room:clamp(96px,16vh,150px);       /* Platz unter dem Kopf-Text für den Scroll-Hinweis */
   --head-pad-t:calc(var(--hdr) + var(--hero-top-gap));   /* Runde 7b, alle Köpfe: Text beginnt frühestens unter der Navigation … */
   --head-pad-b:var(--hint-room);                          /* … und endet spätestens über dem Scroll-Hinweis (mobil siehe components.css) */
   --head-top:clamp(12px,9vh,110px);                       /* Runde 8: fester Abstand über dem Kopf-Text, damit er auf allen Seiten auf gleicher Höhe beginnt */
   --head-rows:var(--head-top) auto minmax(0,1fr);         /* Runde 8: Text oben ausgerichtet statt mittig (vorher 45fr : 55fr), Rest bleibt unten frei */
   --h1-rule:linear-gradient(90deg,var(--accent) 0%,rgba(255,122,51,.6) 50%,rgba(255,122,51,0) 100%);   /* Runde 8: Linie unter der H1 im Kopf, Logo-Orange, läuft nach rechts aus */
-  --hint-wheel-dur:1.8s;
   --chip-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");   /* Haken im angehakten Chip */
   --hgal-gap:18px;                         /* Galerie „Betrieb in Bildern“: Abstand der Bilder */
-  --glass-caption:rgba(22,30,49,.55);       /* Glas-Leiste der Bildunterschrift (weiße Schrift) */
   --lb-pad-y:clamp(56px,8vh,80px);         /* Lightbox: Abstand oben/unten, das Bild ist höchstens Fensterhöhe minus 2 × diesen Wert */
   --tap:44px;                              /* Mindestgröße für Tap-Flächen (Hamburger, Route-Auswahl) */
   --burger-bg:rgba(22,30,49,.06);          /* Hamburger-Button: leichte Fläche in der Pille */

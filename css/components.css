@@ -59,8 +59,7 @@
 .hero{padding:0;margin-top:calc(var(--hdr) * -1)}
 .hero__lead{font-size:clamp(1.05rem,1.6vw,1.25rem);margin:20px 0 30px;max-width:36em}
 
-.hero__frame{position:relative;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);
-  min-height:100vh;min-height:var(--page-hero-h);background:var(--navy)}
+.hero__frame{position:relative;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);min-height:var(--page-hero-h);background:var(--navy)}
 /* Runde 7b: alle Köpfe (.hero__frame, .page-hero__frame, .career--head) setzen den Text gleich: senkrecht zwischen Navigation (--head-pad-t)
    und Scroll-Hinweis (--head-pad-b), leicht über der Mitte (--head-rows: 45 : 55). min-height statt height: bei niedrigen Fenstern wächst der Kopf mit,
    der Text rutscht nie in den Platz des Scroll-Hinweises. */
@@ -145,7 +144,7 @@
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .svc{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;grid-template-columns:minmax(0,1fr);min-width:0}
 
-.svc__media{position:relative;overflow:hidden;width:100%;aspect-ratio:3/4;max-height:600px;align-self:stretch;
+.svc__media{overflow:hidden;width:100%;aspect-ratio:3/4;max-height:600px;align-self:stretch;
   display:grid;grid-row:1/-1;grid-template-rows:subgrid;row-gap:0;grid-template-columns:minmax(0,1fr);
   border-radius:var(--radius) var(--radius) 0 0;background:var(--grad-ph);box-shadow:var(--sh-2)}
 .svc__img,.svc__img img{position:absolute;inset:0;width:100%;height:100%}
@@ -221,7 +220,7 @@
 .rvx__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;color:var(--on-navy-muted)}
 .rvx__sum .btn{margin-left:auto}
 .rvx__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--card-gap)}
-.q{margin:0;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:16px;padding:clamp(22px,2.6vw,32px);background:var(--surface);border-radius:var(--radius);box-shadow:var(--sh-2);position:relative}
+.q{margin:0;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:16px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--sh-2);position:relative}
 .q::before{content:"“";position:absolute;right:24px;top:6px;font-family:Georgia,serif;font-size:4.6rem;line-height:1;color:var(--quote-mark)}   /* dezentes typografisches Anführungszeichen */
 .q .stars svg{width:16px;height:16px}
 .q blockquote{margin:0;position:relative}
@@ -239,7 +238,7 @@
 
 /* Karriere: Spalten und Listen (genutzt im Karriere-Banner .career) */
 .job__col{display:grid;align-content:start;gap:12px;padding:20px 22px;border-radius:var(--radius-row);background:var(--glass-row);box-shadow:inset 0 0 0 1px var(--glass-line-row)}
-.job__col h3{font-size:1.3rem;color:var(--on-navy)}
+.job__col h3{color:var(--on-navy)}
 .job__list{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--on-navy-muted)}
 .job__list li{position:relative;padding-left:24px}
 
@@ -553,7 +552,7 @@ html:has(.contact[open]){overflow:hidden}   /* Seite dahinter scrollt nicht mit 
   background:var(--nav-glass-shine),var(--infobar-glass);-webkit-backdrop-filter:var(--nav-blur);backdrop-filter:var(--nav-blur);
   border:1px solid var(--nav-glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),var(--sh-3);transform:translate(-50%,0)}
 .infobar:not(.is-visible){opacity:0;transform:translate(-50%,140%);pointer-events:none}
-.infobar__item{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--radius-pill);text-decoration:none;color:inherit;white-space:nowrap;font-weight:500;margin:0;
+.infobar__item{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--radius-pill);text-decoration:none;color:inherit;white-space:nowrap;margin:0;
   font:inherit;font-weight:500;background:none;border:0;cursor:pointer}
 .infobar__item[hidden]{display:none}   /* WhatsApp bleibt aus, bis die Nummer da ist */
 .infobar__item svg{flex:none;width:18px;height:18px;color:var(--accent)}
@@ -566,24 +565,22 @@ html:has(.contact[open]){overflow:hidden}   /* Seite dahinter scrollt nicht mit 
 /* Mobil: Floating-Bar über die ganze Breite, gleich breite Tap-Flächen (Symbol über kurzer Beschriftung), mindestens --fab-h hoch */
 @media (max-width:760px){
   .infobar{left:var(--gutter);right:var(--gutter);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);justify-content:space-between;gap:4px;
-    max-width:none;padding:5px;border-radius:var(--radius);transform:none}
+    max-width:none;border-radius:var(--radius);transform:none}
   .infobar:not(.is-visible){transform:translateY(140%)}
-  .infobar__item{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-width:0;min-height:var(--fab-h);padding:6px 4px;
-    border-radius:var(--radius-row);font-size:.8rem;font-weight:600;line-height:1.1}
-  .infobar__item svg{width:22px;height:22px}
+  .infobar__item{flex:1 1 0;flex-direction:column;justify-content:center;min-width:0;min-height:var(--fab-h);
+    border-radius:var(--radius-row);font-weight:600;line-height:1.1}
   .infobar__long{display:none}
   .infobar__short{display:inline}
-  .infobar__termin{display:inline-flex;background:var(--grad-accent);color:var(--on-accent)}
-  .infobar__termin svg{color:var(--on-accent)}
+  .infobar__termin{display:inline-flex}
   .page{padding-bottom:calc(var(--section-gap) + var(--fab-h))}   /* letzter Inhalt nicht unter der Leiste */
 }
 
 /* ---------- Kontaktseite ---------- */
 .kt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:start}
-.kt-card{padding:clamp(22px,3vw,32px);background:var(--surface);border-radius:var(--radius);box-shadow:var(--sh-2)}
+.kt-card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--sh-2)}
 .kt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px}
 .kt-block{display:grid;align-content:start;justify-items:start;gap:12px;min-width:0}
-.kt-block h3{display:flex;align-items:center;gap:12px;font-size:1.35rem}
+.kt-block h3{display:flex;align-items:center;gap:12px}
 .kt-card__ico{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:var(--radius-md);background:var(--accent-soft);color:var(--accent)}
 .kt-card__ico svg{width:20px;height:20px}
 .kt-card address{font-style:normal;line-height:1.7;color:var(--fg-soft)}
@@ -638,8 +635,7 @@ html:has(.contact[open]){overflow:hidden}   /* Seite dahinter scrollt nicht mit 
    Wie der Hero der Startseite: Bild über die volle Fensterbreite mit Verlauf, rutscht unter die Navigationspille (--hdr).
    Seit Runde 7 ebenfalls bildschirmfüllend (--page-hero-h), seit Runde 7b Text senkrecht mittig (siehe Hero). Das Bild ist etwas höher als der Rahmen (Parallax, js/main.js). */
 .page-hero{padding:0;margin-top:calc(var(--hdr) * -1)}
-.page-hero__frame{position:relative;isolation:isolate;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);
-  min-height:100vh;min-height:var(--page-hero-h);background:var(--navy)}
+.page-hero__frame{position:relative;isolation:isolate;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);min-height:var(--page-hero-h);background:var(--navy)}
 .page-hero__img{position:absolute;inset:-1px;z-index:-2;overflow:hidden}
 .page-hero__img img{position:absolute;left:0;inset:-14% 0;width:100%;height:128%;max-width:none;object-fit:cover;object-position:50% 50%}
 .page-hero__frame::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad-page-hero)}
@@ -653,7 +649,6 @@ html:has(.contact[open]){overflow:hidden}   /* Seite dahinter scrollt nicht mit 
 /* Fließtext ohne große erste Zeile (Unterseiten: der erste Absatz ist dort normaler Text) */
 .prose--plain p:first-of-type{font-family:var(--f-body);font-weight:400;font-size:1.1rem;line-height:1.75;color:var(--fg-soft)}
 .prose strong{color:var(--fg);font-weight:600}
-.sec-head__lead{max-width:56ch;font-family:var(--f-display);font-weight:500;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.25;color:var(--fg-soft)}
 
 /* Zwei gleich breite Spalten (Fotos nebeneinander) und einzelnes Foto mit runden Ecken */
 .media{margin:0;overflow:hidden;border-radius:var(--radius);background:var(--grad-ph);box-shadow:var(--sh-2)}
@@ -800,7 +795,7 @@ html:has(.lightbox[open]){overflow:hidden}
 }
 
 /* ---------- Karriere-Seite: Banner als Seitenkopf, darunter die Inhalte der Live-Seite ---------- */
-.career--head{margin-top:calc(var(--hdr) * -1);min-height:100vh;min-height:var(--page-hero-h);padding-top:var(--head-pad-t);padding-bottom:var(--head-pad-b)}   /* Runde 7b: bildschirmfüllend, Text mittig (Regel beim Hero) */
+.career--head{margin-top:calc(var(--hdr) * -1);min-height:var(--page-hero-h);padding-top:var(--head-pad-t);padding-bottom:var(--head-pad-b)}   /* Runde 7b: bildschirmfüllend, Text mittig (Regel beim Hero) */
 .career--head::before{display:none}   /* Runde 7b: keine orange Linie über der Navigationspille; das Banner der Startseite behält sie */
 .contact-person{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:clamp(28px,4vw,48px);padding:clamp(22px,3vw,32px);
   background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--sh-2)}
@@ -876,7 +871,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .process{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--process-gap);counter-reset:process}
 /* Runde 7b: Subgrid, je Karte 3 Zeilen Bild | Titel | Text: Titel und Text jeder Reihe auf einer Linie, Karten gleich hoch */
 .process__step{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;min-width:0;overflow:hidden;background:var(--surface);border-radius:var(--radius);box-shadow:var(--sh-2);counter-increment:process}
-.process__media{grid-row:1;position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--grad-ph)}
+.process__media{grid-row:1;overflow:hidden;aspect-ratio:4/3;background:var(--grad-ph)}
 .process__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .process__body{grid-row:2/span 2;position:relative;display:grid;grid-template-rows:subgrid;row-gap:0;justify-items:start;align-content:start;padding:calc(var(--process-badge) / 2 + 14px) 18px 18px}
 .process__body>h3{grid-row:1}
@@ -884,7 +879,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .process__body::before{content:counter(process);position:absolute;left:16px;top:calc(var(--process-badge) / -2);display:grid;place-items:center;
   width:var(--process-badge);height:var(--process-badge);border-radius:50%;background:var(--accent-strong);color:var(--on-accent);
   font-family:var(--f-display);font-weight:700;font-size:1.35rem;line-height:1;box-shadow:0 0 0 4px var(--surface),var(--sh-2)}
-.process__body h3{font-size:1.3rem;color:var(--heading);hyphens:manual;-webkit-hyphens:manual}   /* lange Wörter mit &shy; im HTML */
+.process__body h3{color:var(--heading);hyphens:manual;-webkit-hyphens:manual}   /* lange Wörter mit &shy; im HTML */
 .process__body p{color:var(--fg-soft);line-height:1.5}
 .process__cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(24px,3vw,36px)}
 /* Acht Schritte (unfallinstandsetzung.html, Runde 6): 4 Spalten, bis 1100 px 2, bis 640 px einspaltig wie oben */
@@ -898,14 +893,14 @@ html:has(.lightbox[open]){overflow:hidden}
 .fact{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;justify-items:start;align-content:start;min-width:0;padding:var(--card-pad);background:var(--surface);border-radius:var(--radius);box-shadow:var(--sh-2)}
 .fact__ico{grid-row:1;display:grid;place-items:center;width:44px;height:44px;margin-bottom:var(--card-ico-gap);border-radius:var(--radius-md);background:var(--accent-soft);color:var(--accent-strong)}
 .fact__ico svg{width:22px;height:22px}
-.fact strong{grid-row:2;font-family:var(--f-display);font-weight:500;font-size:1.35rem;line-height:1.15;color:var(--heading)}
+.fact strong{grid-row:2;font-family:var(--f-display);color:var(--heading)}
 .fact>span:not([class]),.fact>.fact__bullets{grid-row:3;margin-top:var(--card-title-gap)}
 .fact>span:not([class]){color:var(--fg-soft)}
 
 /* ---------- Über uns (Startseite): Intro „Inhaber zuerst“. Aussage links, beide Inhaber als Porträtkarten rechts, Fakten als Band ---------- */
 .ab2{display:grid;align-items:center}
 .ab2__text{display:grid;gap:20px}
-.ab__lead{margin:0;font-family:var(--f-display);font-stretch:var(--h-stretch);font-weight:500;line-height:1.25;color:var(--heading)}
+.ab__lead{margin:0;font-stretch:var(--h-stretch)}
 .ab2__text>p:not(.ab__lead){margin:0;color:var(--fg-soft)}
 /* Porträt-Reihe als Flex mit fester Höhe (--ab2-people-h): Grundlage für „Expand on Hover“ (Vorbild Skiper UI 52, Eigenbau nur CSS),
    die Karte unter der Maus wird breiter, die andere schmaler (Hover-Regeln in effects.css). Kein Seitenverhältnis mehr. */
@@ -916,7 +911,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .ab2__person b{display:block;font-family:var(--f-display);font-stretch:var(--h-stretch);font-size:1.1rem;line-height:1.15}
 .ab2__person small{color:var(--on-image-muted);font-size:.88rem;hyphens:auto;-webkit-hyphens:auto}   /* „Fahrzeuglackierermeister“ darf in schmalen Karten trennen */
 .ab2__band{grid-column:1 / -1;list-style:none;margin:clamp(20px,3vw,40px) 0 0;padding:22px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
-.ab2__band li{display:grid;align-content:start;justify-items:start;gap:2px;padding:0 22px;border-left:1px solid var(--line)}
+.ab2__band li{display:grid;align-content:start;gap:2px;padding:0 22px;border-left:1px solid var(--line)}
 .ab2__band li:first-child{border-left:0;padding-left:0}
 .ab2__band b{font-family:var(--f-display);font-stretch:var(--h-stretch);font-size:1.12rem;color:var(--heading);line-height:1.2}
 .ab2__band span{font-size:.92rem;color:var(--muted)}
@@ -988,7 +983,6 @@ html:has(.lightbox[open]){overflow:hidden}
 .tiles--2{--tile-est:160px}
 /* Infoboxen: eine Komponente (.fact), gleiche Höhe je Reihe, Symbol oben links, Titel, Text, Hinweis unten, orange Oberkante */
 /* Runde 7b: gleich hoch je Reihe über Subgrid (.fact), Innenabstand und Lücke über Tokens wie alle Infoboxen */
-.facts--even .fact strong{font-size:1.25rem}
 .facts--even .fact>span:not([class]){font-size:.98rem;line-height:1.5}
 /* Leistungsseiten (Runde 6): Leistungen als Infoboxen unter der Einleitung, Schlusssätze darunter */
 .facts--services{margin-top:clamp(20px,2.5vw,28px)}
@@ -1011,8 +1005,8 @@ html:has(.lightbox[open]){overflow:hidden}
 .apply__aside .media picture{display:contents}
 .apply__aside .media img{width:100%;height:100%;object-fit:cover}   /* Bild wächst mit, bis die Textkachel unten mit dem Formular abschließt */
 @media (max-width:980px){.apply__aside{grid-template-rows:auto}.apply__aside .media img{height:auto;aspect-ratio:4/3}}
-.apply__alt{display:grid;gap:10px;padding:clamp(20px,3vw,28px);background:var(--surface);border-radius:var(--radius);box-shadow:var(--sh-2);color:var(--fg-soft)}
-.apply__alt h3{font-size:1.35rem;color:var(--heading)}
+.apply__alt{display:grid;gap:10px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--sh-2);color:var(--fg-soft)}
+.apply__alt h3{color:var(--heading)}
 .apply__alt a{color:var(--accent-strong);font-weight:600;overflow-wrap:anywhere}
 .apply__alt address{font-style:normal;line-height:1.6}
 
@@ -1085,10 +1079,10 @@ html:has(.lightbox[open]){overflow:hidden}
    2 Spalten, bis 1100 px eine, bis 560 px Bild oben (16:9) und Begriffe über dem Text. */
 .lk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--card-gap)}
 .lk{display:grid;border-radius:var(--radius)}
-.lk__img{position:relative;background:var(--grad-ph)}
+.lk__img{background:var(--grad-ph)}
 .lk__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lk__body{display:flex;flex-direction:column}
-.lk__body h3{display:flex;align-items:center;gap:10px;margin:0;line-height:1.25;color:var(--heading)}
+.lk__body h3{display:flex;align-items:center;gap:10px;margin:0;color:var(--heading)}
 .lk__rows{display:grid;align-content:start;gap:8px;margin:0;color:var(--muted)}
 .lk__rows p{margin:0}   /* Runde 8: „Was“ und „Warum“ als Fließtext, ohne orange Bezeichnungen */
 .lk__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
@@ -1119,7 +1113,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .know{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px)}
 .know--rev{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
 .know--rev .know__media{order:2}
-.know__media{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:var(--radius);background:var(--grad-ph);box-shadow:var(--sh-2)}
+.know__media{aspect-ratio:4/5;border-radius:var(--radius);background:var(--grad-ph);box-shadow:var(--sh-2)}
 .know__media img{position:absolute;left:0;top:-8%;width:100%;height:116%;max-width:none;object-fit:cover}
 .know__body h3{margin:0 0 10px;font-size:clamp(1.35rem,2vw,1.7rem);color:var(--heading)}
 .know__body>p{max-width:58ch;margin:0 0 18px;color:var(--fg-soft)}
@@ -1273,7 +1267,6 @@ html:has(.lightbox[open]){overflow:hidden}
 
 
 /* Unfallinstandsetzung: Ablauf in drei Karten (bis 640 px einspaltig wie .process), Link unter den Stichpunkten */
-@media (min-width:1101px){.process--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .process__more{display:flex;flex-direction:column;align-items:flex-start;height:100%}
 .process__link{margin-top:auto;padding-top:16px;font-weight:600;color:var(--accent-strong);text-decoration:none}
 .process__link::after{content:"\00a0→"}
@@ -1426,7 +1419,6 @@ html:has(.pick[open]){overflow:hidden}
 .glass-tile h3{font-size:clamp(1.12rem,1.5vw,1.38rem);font-weight:400;line-height:1.22;letter-spacing:.005em}
 
 /* Einleitungszeile unter Sektionsüberschriften: „Ihre Fachwerkstatt“ (.ab__lead) so groß wie die übrigen (.sec-head__lead) */
-.ab__lead{font-size:clamp(1.2rem,2vw,1.5rem)}
 
 /* Weiße Inhaltskarten mit oranger Oberkante: gleicher Innenabstand (--card-pad) wie die Infoboxen; vorher Kontakt/Bewertungen 32 px, Bewerbung 28 px */
 .kt-card,.apply__alt,.q{padding:var(--card-pad)}
@@ -1492,7 +1484,6 @@ html:has(.pick[open]){overflow:hidden}
 @media (max-width:520px){.cv{grid-template-columns:1fr}}
 
 /* #59 WhatsApp: in der Floating-Leiste sichtbar (Handy und Desktop), Symbol in WhatsApp-Grün. Vorschau ohne Nummer: Hinweis beim Klick */
-.infobar__wa svg{color:#25d366}
 [data-wa]{position:relative}
 [data-wa].wa-pending::after{content:"Nummer folgt";position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 0;padding:5px 10px;border-radius:8px;background:var(--navy);color:#fff;font-size:.78rem;font-weight:500;white-space:nowrap;pointer-events:none;z-index:5}
 
@@ -1595,8 +1586,8 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 .hero-partners__list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:clamp(16px,2vw,30px)}
 .hero-partners__list img{display:block;width:auto;transition:filter .25s,opacity .25s}
 @media (max-width:760px){
-  .hero-foot{position:relative;left:auto;bottom:auto;translate:none;grid-row:3;align-self:start;justify-self:center;justify-content:center;flex-wrap:nowrap;gap:12px;max-width:100%;margin-top:24px;padding-inline:16px}
-  .hero-partners{gap:6px;border-radius:var(--radius-lg)}
+  .hero-foot{position:relative;left:auto;bottom:auto;translate:none;grid-row:3;align-self:start;justify-self:center;justify-content:center;flex-wrap:nowrap;gap:12px;max-width:100%;padding-inline:16px}
+  .hero-partners{border-radius:var(--radius-lg)}
   .hero-partners__list{gap:14px}
 }
 
@@ -1648,11 +1639,10 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 .hero-partners__list li:first-child:hover img{filter:none}
 .hero-partners__list img{height:18px}.hero-partners__list li:last-child img{height:15px}
 @media (max-width:760px){
-  .hero-partners{flex-direction:row;padding:0}
+  .hero-partners{padding:0}
   .stamp{width:60px}
   .hero-partners__list img{height:14px}.hero-partners__list li:first-child img{height:22px}.hero-partners__list li:last-child img{height:12px}
 }
-@media (max-width:640px){.process--glass .process__body::before{left:50%;translate:-50% 0}}
 
 /* Runde 13i: Glas-Kacheln Versicherungsschaden – Stichpunkte statt Fließtext, Glasfläche mit radialem Verlauf (unten deckender, oben durchsichtiger),
    Fläche tiefer angesetzt, damit mehr vom Foto sichtbar bleibt. */
@@ -1679,7 +1669,6 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 .nowrap{white-space:nowrap}
 
 /* Runde 13j: Schwerpunkte – kurzer Satz unter dem Titel, Titel höher (nicht mehr senkrecht mittig in einer drei Zeilen hohen Zeile) */
-.cards--5 .glass-tile h3{align-self:end;min-height:0;display:block}
 .glass-tile__txt{grid-row:2;margin:8px 0 0;font-size:.86rem!important;line-height:1.45;color:var(--on-glass-muted);text-wrap:balance}
 @media (min-width:1100px){.cards--5 .svc__media{aspect-ratio:3/4.25}}
 .process--glass .process__body>h3{flex-direction:column;align-items:center}
@@ -1769,8 +1758,6 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
    ========================================================================== */
 @media (max-width:760px){
   /* Leiste unten: Online-Termin ohne orange Fläche, wie Anrufen/WhatsApp/Route */
-  .infobar__termin{background:none;color:var(--fg)}
-  .infobar__termin svg{color:var(--accent)}
   .infobar__item{font-size:.76rem}
   /* So erreichen Sie uns: rechte Hinweiswörter weg, die ganze Zeile bleibt der Link */
   .kx__row{grid-template-columns:44px minmax(0,1fr)}
@@ -1792,7 +1779,7 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
     border-radius:var(--radius-tile);
     background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.42)),rgba(255,255,255,.2);
     -webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 10px 24px -14px rgba(22,30,49,.28)}
+    box-shadow:inset 0 0 0 1px var(--glass-white-line),0 10px 24px -14px rgba(22,30,49,.28)}
   /* Kopf: Kachel beginnt 14 px über der Augenbraue, das Symbol (58 px + 2 × 10 px Abstand) bleibt frei */
   .sec-head:has(.sec-head__lead,>p:not(.eyebrow)):not(:has(.eyebrow--on-dark))::after,#ueber-uns>.sec-head::after{top:64px}
   .sec-head__lead,.sec-head>p:not(.eyebrow),.more__lead,.ab2__text,.ab2__band,.more__title{padding-inline:12px;max-width:calc(100vw - 2 * var(--gutter));margin-inline:auto}
@@ -1800,12 +1787,12 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   /* Über uns: Kopf und Text in EINER Kachel. js/main.js misst die Höhe des Kopfs ab der Augenbraue (--ab-head-h); die Kachel des Texts
      reicht dann nach oben bis über die Augenbraue. Ohne JS: zwei aneinanderstoßende Teile (Kopf oben rund, Text unten rund). */
   #ueber-uns>.sec-head{margin-bottom:0;padding-bottom:16px}
-  #ueber-uns>.sec-head::after{bottom:0;border-radius:var(--radius-tile) var(--radius-tile) 0 0;box-shadow:inset 1px 1px 0 rgba(255,255,255,.8),inset -1px 0 0 rgba(255,255,255,.8)}
+  #ueber-uns>.sec-head::after{bottom:0;border-radius:var(--radius-tile) var(--radius-tile) 0 0;box-shadow:inset 1px 1px 0 var(--glass-white-line),inset -1px 0 0 var(--glass-white-line)}
   .ab2__text{padding-top:4px}
-  .ab2__text::after{top:0;bottom:-16px;border-radius:0 0 var(--radius-tile) var(--radius-tile);box-shadow:inset 1px -1px 0 rgba(255,255,255,.8),inset -1px 0 0 rgba(255,255,255,.8),0 10px 24px -14px rgba(22,30,49,.28)}
+  .ab2__text::after{top:0;bottom:-16px;border-radius:0 0 var(--radius-tile) var(--radius-tile);box-shadow:inset 1px -1px 0 var(--glass-white-line),inset -1px 0 0 var(--glass-white-line),0 10px 24px -14px rgba(22,30,49,.28)}
   #ueber-uns.has-ab-head>.sec-head::after{content:none}
   #ueber-uns>.sec-head{z-index:1}   /* Augenbraue und Überschrift liegen über der gemeinsamen Glaskachel des Texts */
-  #ueber-uns.has-ab-head .ab2__text::after{top:calc(-1 * var(--ab-head-h));border-radius:var(--radius-tile);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 10px 24px -14px rgba(22,30,49,.28)}
+  #ueber-uns.has-ab-head .ab2__text::after{border-radius:var(--radius-tile);box-shadow:inset 0 0 0 1px var(--glass-white-line),0 10px 24px -14px rgba(22,30,49,.28)}
   .more::after{top:-14px;bottom:-14px}
   .ab2__band::after{top:8px;bottom:8px}   /* Glas bleibt innerhalb der Linien oben und unten (Rahmen des Bands) */
 
@@ -1838,10 +1825,8 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .glass-tile p,.glass-tile__txt{margin:11px 0 0}
   .svc--link .glass-tile h3{margin-top:4px}
   .svc--link .glass-tile p{margin-top:9px}
-  .glass-tile .btn{margin-top:auto;align-self:center}
-  .glass-tile p+.btn,.glass-tile__txt+.btn{margin-top:auto}
+  .glass-tile .btn{align-self:center}
   .glass-tile>.btn{position:relative;top:0}
-  .glass-tile p:has(+.btn),.glass-tile__txt:has(+.btn){margin-bottom:14px}
 
   /* Ablauf-Karten (.process): Nummer → Titel und Titel → Text gleich weit; Text folgt direkt dem Titel statt einer gemeinsamen Zeile */
   .process__body{display:flex;flex-direction:column}
@@ -1881,7 +1866,6 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .glass-tile .btn,.glass-tile p+.btn,.glass-tile__txt+.btn{margin-top:var(--tile-btn-gap,13px)}
   .svc--link .glass-tile .btn{margin-top:12px}
   /* Ablauf-Karten mit Link: Link direkt unter den Stichpunkten, gleicher Abstand wie Nummer → Titel → Text */
-  .process--glass-long .process__link{margin-top:0;padding-top:var(--proc-link-gap,10px)}
 }
 
 /* ==========================================================================
@@ -1945,7 +1929,6 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .glass-tile p,.glass-tile__txt{margin:9px 0 0}
   .glass-tile .btn{margin-top:11px;align-self:center}   /* sichtbar je ca. 14 px: Symbol → Titel → Text → Button (per Pixel gemessen) */
   .process--glass .process__body>.process__more,.process--glass .process__body>.process__list{margin-top:var(--proc-gap-m,13px)}
-  .process--glass-long .process__link{margin-top:0;padding-top:var(--proc-link-gap-m,9px)}
 }
 
 /* ==========================================================================
