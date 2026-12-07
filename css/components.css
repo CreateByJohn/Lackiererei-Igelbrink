@@ -1982,3 +1982,18 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .process--glass-long .process__link{position:relative;margin-top:14px;padding-top:14px;text-align:center;align-self:stretch}
   .process--glass-long .process__link::before{top:0}
 }
+
+/* ==========================================================================
+   Runde 20 (Desktop, ab 761 px): Kacheln – Symbol → Titel → Text → Button sichtbar exakt gleich weit.
+   text-box trimmt Titel und Text auf Versalhöhe (oben) und Grundlinie (unten); die Abstände gelten damit
+   von Buchstabe zu Buchstabe wie man sie sieht. Chrome/Edge ab 133, Safari ab 18.2; Firefox behält die bisherigen Abstände.
+   ========================================================================== */
+@supports (text-box:trim-both cap alphabetic){
+  @media (min-width:761px){
+    .glass-tile,.svc--link .glass-tile{--tile-gap:16px;padding-top:28px}   /* oben einheitlich 28 px: das Symbol ragt 24 px hinein, bleiben 4 px bis zum Inhalt */
+    .glass-tile h3,.glass-tile p,.glass-tile__txt{text-box:trim-both cap alphabetic}
+    .glass-tile h3,.svc--link .glass-tile h3{margin-top:calc(var(--tile-gap) - 4px)}
+    .glass-tile p,.glass-tile__txt,.svc--link .glass-tile p{margin-top:var(--tile-gap)}
+    .glass-tile .btn,.glass-tile p+.btn,.glass-tile__txt+.btn,.svc--link .glass-tile .btn{margin-top:var(--tile-gap)}
+  }
+}
