@@ -883,10 +883,10 @@
   });
 })();
 
-// Social-Kacheln: stumme Videos nur abspielen, solange mind. 25 % sichtbar sind (spart Akku und Datenvolumen).
+// Social-Kacheln und Schwerpunkt-Video: stumme Videos nur abspielen, solange mind. 25 % sichtbar sind (spart Akku und Datenvolumen).
 // Runde 11c: auch bei „Bewegung reduzieren“ (stummes Hintergrundvideo, Wunsch des Kunden). Ohne IntersectionObserver: einfach abspielen.
 (function () {
-  var videos = document.querySelectorAll('.sm-tile video');
+  var videos = document.querySelectorAll('.sm-tile video, .svc__video video');   // Runde 23: auch das Video in der Schwerpunkt-Kachel Fahrzeuglackierung
   if (!videos.length) return;
   function play(v) { v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function () {}); }
   if (!('IntersectionObserver' in window)) { videos.forEach(play); return; }
