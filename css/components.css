@@ -1538,7 +1538,7 @@ html:has(.pick[open]){overflow:hidden}
 
 /* #73 Unterboden: vier Fragen als Karten */
 .faq4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1080px;margin:clamp(28px,3.5vw,44px) auto 0}
-.faq4 .fact{text-align:center;justify-items:center}
+.faq4 .fact,.facts--vorteil .fact{text-align:center;justify-items:center}   /* Runde 24b: „Ihr Vorteil“ (Smart Repair) wie „Wann es sich eignet“ darunter: Titel und Text mittig, mobil war der Titel links */
 .faq4__todo{font-style:italic;color:var(--muted)}
 @media (max-width:640px){.faq4{grid-template-columns:1fr}}
 
