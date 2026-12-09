@@ -1626,11 +1626,11 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 .hero-partners__list li:first-child img{filter:none;height:30px}
 .hero-partners__list li:hover img{filter:brightness(0) invert(1);opacity:1}
 .hero-partners__list li:first-child:hover img{filter:none}
-.hero-partners__list img{height:18px}.hero-partners__list li:last-child img{height:15px}
+.hero-partners__list img{height:18px}.hero-partners__list li:nth-child(3) img{height:15px}
 @media (max-width:760px){
   .hero-partners{padding:0}
   .stamp{width:60px}
-  .hero-partners__list img{height:14px}.hero-partners__list li:first-child img{height:22px}.hero-partners__list li:last-child img{height:12px}
+  .hero-partners__list img{height:14px}.hero-partners__list li:first-child img{height:22px}.hero-partners__list li:nth-child(3) img{height:12px}
 }
 
 /* Runde 13i: Glas-Kacheln Versicherungsschaden – Stichpunkte statt Fließtext, Glasfläche mit radialem Verlauf (unten deckender, oben durchsichtiger),
@@ -1807,7 +1807,7 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .hero-partners__label{padding:0 4px 7px;border-bottom:1px solid rgba(255,255,255,.32);min-width:100%;text-align:center}
   .hero-partners__list img{height:23px}
   .hero-partners__list li:first-child img{height:38px}
-  .hero-partners__list li:last-child img{height:19px}
+  .hero-partners__list li:nth-child(3) img{height:19px}
 }
 @media (min-width:1101px){
   /* Weitere Leistungen: breitere Kacheln, damit „Hohlraumkonservierung“ auf eine Zeile passt */
@@ -1972,3 +1972,7 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
   .cards--trio-wide .glass-tile h3{display:flex;align-items:center;justify-content:center;min-height:calc(2 * 1.22em);align-self:stretch}
 }
 @media (min-width:821px) and (max-width:1100px){.cards--trio-wide .svc__media{aspect-ratio:3/4}}   /* Tablet: 4:3 ließ vom Foto kaum etwas über der Glas-Kachel */
+/* Runde 23e: SCHOLL Concepts (rundes Siegel) im Hero so hoch wie das quadratische Glasurit-Logo */
+.hero-partners__list li.hero-partners__round img{height:30px}
+@media (max-width:760px){.hero-partners__list li.hero-partners__round img{height:22px}}
+@media (min-width:761px){.hero-partners__list li.hero-partners__round img{height:38px}}
