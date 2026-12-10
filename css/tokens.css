@@ -62,6 +62,7 @@
   /* Bewertungssterne und Skelett-Platzhalter (Kundenstimmen) */
   --star-empty:#c9d0dc;
   --star-on-dark:rgba(255,255,255,.35);
+  --star-on:#f4b400;   /* Runde 27: gefüllte Sterne (Google-Gelb) */
   --sk-1:#e9edf3;
   /* Bildfuß auf eigenen Fotos: Übergang in den Blauton des Logos (#1F2A44 = --navy) und Logo Orange/Weiß mittig unten */
   --foot-grad:linear-gradient(0deg,rgba(31,42,68,1) 0%,rgba(31,42,68,.92) 16%,rgba(31,42,68,.55) 36%,rgba(31,42,68,0) 60%);

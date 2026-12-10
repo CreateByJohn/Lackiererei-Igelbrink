@@ -1643,6 +1643,7 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 @media (max-width:1100px){.process--glass .process__step{min-height:0}.process--glass .process__body{margin-top:200px}}
 @media (max-width:640px){.process--glass .process__body{margin-top:170px}}
 .process--glass .process__media img[src*="179-hub-team"]{object-position:30% 35%}
+.process--glass .process__media img[src*="204-hub-unfall-abwicklung"]{object-position:20% 0}   /* Runde 25: Marko links im Bild */
 
 /* Runde 13j: Textfeld der Versicherungs-Kacheln im Glas-Look der Schwerpunkte (.glass-tile): dunkel getöntes Milchglas, helle Kante, weiße Schrift.
    Titelzeile immer zwei Zeilen hoch, damit die Stichpunkte in allen Kacheln auf gleicher Höhe beginnen. */
@@ -1976,3 +1977,33 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 .hero-partners__list li.hero-partners__round img{height:30px}
 @media (max-width:760px){.hero-partners__list li.hero-partners__round img{height:22px}}
 @media (min-width:761px){.hero-partners__list li.hero-partners__round img{height:38px}}
+
+.q blockquote p+p{margin-top:.6em}   /* Runde 26: Absätze in echten Google-Bewertungen */
+
+/* Runde 27: Unfall-Ablauf als Leistungskacheln (.lk), Bild größer als auf service.html, Nummer vor dem Titel */
+.lk-list--steps .lk{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.lk-list--steps .lk__img{min-height:300px}
+.lk-list--steps .lk__num{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent-strong);color:var(--on-accent);font-size:1rem;font-weight:600}
+.lk-list--steps .fact__bullets{font-size:.9rem;line-height:1.45;gap:4px;color:var(--muted)}
+.lk-list--steps .lk__more{color:var(--accent-strong);font-weight:600}
+.lk-list--steps .lk__img img[src*="179-hub-team"]{object-position:30% 40%}
+@media (max-width:640px){.lk-list--steps .lk{grid-template-columns:1fr}.lk-list--steps .lk__img{min-height:0;aspect-ratio:4/3}}
+/* Runde 27: Sterne gefüllt – alle vier Bewertungen haben 5 Sterne; Kopf vorerst ebenfalls 5, bis die echte Gesamtnote feststeht */
+.rvx .stars svg,.rvx__sum .stars svg{color:var(--star-on)}
+@media (max-width:640px){.lk-list--steps .lk__body{padding-top:22px}}
+/* Runde 28: Unfall-Ablauf – Bild am Desktop im Hochformat 3:4, damit das ganze Motiv zu sehen ist (Karte wächst mit) */
+@media (max-width:640px){.lk-list--steps .lk__img{aspect-ratio:4/5}}
+/* Runde 30: Unfall-Ablauf – kein festes Seitenverhältnis mehr (Bild war je nach Breite kürzer als die Textkarte bzw. lief in Safari über).
+   Bild füllt die ganze Kachelhöhe, Mindesthöhe sorgt für große Bilder; Bild und Textkarte sind immer gleich hoch */
+@media (min-width:1101px){
+  .lk-list--steps .lk{align-items:stretch}
+  .lk-list--steps .lk__img{aspect-ratio:auto;height:auto;align-self:stretch;min-height:clamp(400px,30vw,500px)}
+}
+/* Runde 31: Schwerpunkte + Weitere Leistungen – Kacheltitel fett (Abstände unverändert, s. Messung im PROGRESS) */
+.cards--5 .glass-tile h3,.cards--more .glass-tile h3{font-weight:700;letter-spacing:0}
+.svc__img img[src*="177-hub-marko-karosserie"]{object-position:62% 50%}
+/* Runde 31: Unfall „Ablauf im Detail“ – fünf Kacheln, die fünfte mittig unter den anderen; Fließtext; IL-Symbol oben rechts wie service.html */
+@media (min-width:1101px){.lk-list--steps .lk:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - var(--card-gap)) / 2)}}
+.lk-list--steps .lk__rows{font-size:.92rem;line-height:1.6}
+.lk-list--steps .lk__rows a{color:var(--accent-strong)}
+.lk-list--steps .lk__actions{gap:6px 18px}

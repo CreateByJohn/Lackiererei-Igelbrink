@@ -21,10 +21,10 @@
 <link rel="apple-touch-icon" href="assets/img/13-apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=202612090330">
-<link rel="stylesheet" href="css/base.css?v=202612090330">
-<link rel="stylesheet" href="css/components.css?v=202612090330">
-<link rel="stylesheet" href="css/effects.css?v=202612090330">
+<link rel="stylesheet" href="css/tokens.css?v=202612101710">
+<link rel="stylesheet" href="css/base.css?v=202612101710">
+<link rel="stylesheet" href="css/components.css?v=202612101710">
+<link rel="stylesheet" href="css/effects.css?v=202612101710">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -149,43 +149,49 @@
   <section class="zone tiles-std" id="versicherungsschaden" aria-labelledby="versicherungsschaden-title">
     <div class="sec-head">
       <div class="sec-head__divider" aria-hidden="true"><span class="sec-head__ico"><svg viewBox="0 0 24 24"><use href="#i-schild"/></svg></span></div>
-      <p class="eyebrow">Ablauf</p>
-      <h2 id="versicherungsschaden-title">In vier Schritten zurück auf die Straße</h2>
+      <p class="eyebrow">Ablauf im Detail</p>
+      <h2 id="versicherungsschaden-title">In fünf Schritten zurück auf die Straße</h2>
       <p class="sec-head__lead">Full-Service von der Schadenmeldung bis zur fertigen Reparatur – inklusive kompletter Versicherungsabwicklung.</p>
     </div>
-    <!-- Runde 13m: Kacheln im Aufbau der Startseite (Versicherungsschaden): Foto vollflächig, Glasfläche, Nummer mittig, IL-Symbol -->
-    <ol class="process process--4 process--glass process--glass-long">
-      <li class="process__step">
-        <div class="process__media"><span class="wm" aria-hidden="true"></span><picture><source type="image/webp" srcset="assets/img/184-hub-caravan-riss-600.webp 600w, assets/img/184-hub-caravan-riss-1200.webp 1200w, assets/img/184-hub-caravan-riss-1600.webp 1600w, assets/img/184-hub-caravan-riss-2400.webp 2400w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) calc((100vw - 64px) / 3), 230px"><img src="assets/img/184-hub-caravan-riss-600.jpg" srcset="assets/img/184-hub-caravan-riss-600.jpg 600w, assets/img/184-hub-caravan-riss-1200.jpg 1200w, assets/img/184-hub-caravan-riss-1600.jpg 1600w, assets/img/184-hub-caravan-riss-2400.jpg 2400w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) calc((100vw - 64px) / 3), 230px" width="600" height="800" loading="lazy" decoding="async" alt="Schadenstelle am Heck eines Caravans"></picture></div>
-        <div class="process__body"><img class="process__mark" src="assets/img/il-symbol-hell.svg" width="44" height="25" alt="" aria-hidden="true">
-          <h3>Abwicklung</h3>
-          <div class="process__more"><ul class="fact__bullets"><li>Transparente Schadenkalkulation</li><li>Gutachterservice: Wir organisieren einen unabhängigen Sachverständigen</li><li>Komplette Versicherungsabwicklung, bei Haftpflichtschäden direkte Abrechnung mit der gegnerischen Versicherung</li><li>Hol- und Bringservice in Dülmen und Umgebung, Ersatzwagen nach Verfügbarkeit</li></ul></div>
+    <!-- Runde 31: fünf Schritte wie auf der Startseite („Unfall gehabt?“), hier mit Fließtext und IL-Symbol wie auf service.html. Runde 27: Leistungskacheln wie auf service.html (.lk: Bild links, weiße Karte rechts), 2 × 2 über die volle Breite, Nummer vor dem Titel -->
+    <div class="lk-list lk-list--steps">
+      <article class="lk">
+        <div class="lk__img"><span class="wm" aria-hidden="true"></span><picture><source type="image/webp" srcset="assets/img/211-hub-unfall-abwicklung-weit-600.webp 600w, assets/img/211-hub-unfall-abwicklung-weit-1169.webp 1169w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 45vw, 300px"><img src="assets/img/211-hub-unfall-abwicklung-weit-600.jpg" srcset="assets/img/211-hub-unfall-abwicklung-weit-600.jpg 600w, assets/img/211-hub-unfall-abwicklung-weit-1169.jpg 1169w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 45vw, 300px" width="600" height="800" loading="lazy" decoding="async" alt="Marko Igelbrink nimmt einen Unfallschaden am Fahrzeug auf"></picture></div>
+        <div class="lk__body"><img class="lk__mark" src="assets/img/il-symbol.svg" width="44" height="25" alt="" aria-hidden="true">
+          <h3><span class="lk__num" aria-hidden="true">1</span>Schadenaufnahme &amp; Beratung</h3>
+          <div class="lk__rows"><p>Melden Sie sich telefonisch, <a href="#whatsapp" data-wa target="_blank" rel="noopener">per WhatsApp</a> oder über unser Formular – gern auch vorab mit ein paar Fotos vom Schaden. Wir sehen uns Ihr Fahrzeug vor Ort in Dülmen an, geben Ihnen eine erste Einschätzung und erklären Ihnen in Ruhe, wie es weitergeht. Auf Wunsch holen wir Ihr Fahrzeug in Dülmen und Umgebung ab.</p></div>
         </div>
-      </li>
-      <li class="process__step">
-        <div class="process__media"><span class="wm" aria-hidden="true"></span><picture><source type="image/webp" srcset="assets/img/172-hub-karosseriebereich-600.webp 600w, assets/img/172-hub-karosseriebereich-800.webp 800w, assets/img/172-hub-karosseriebereich-1200.webp 1200w, assets/img/172-hub-karosseriebereich-1600.webp 1600w, assets/img/172-hub-karosseriebereich-2400.webp 2400w" sizes="(max-width: 640px) 112px, (max-width: 1100px) calc((100vw - 50px) / 2), 290px"><img src="assets/img/172-hub-karosseriebereich-600.jpg" srcset="assets/img/172-hub-karosseriebereich-600.jpg 600w, assets/img/172-hub-karosseriebereich-1200.jpg 1200w, assets/img/172-hub-karosseriebereich-1600.jpg 1600w, assets/img/172-hub-karosseriebereich-2400.jpg 2400w" sizes="(max-width: 640px) 112px, (max-width: 1100px) calc((100vw - 50px) / 2), 290px" width="600" height="400" loading="lazy" decoding="async" alt="Karosseriebereich mit zerlegtem Fahrzeug"></picture></div>
-        <div class="process__body"><img class="process__mark" src="assets/img/il-symbol-hell.svg" width="44" height="25" alt="" aria-hidden="true">
-          <h3>Karosserie&shy;arbeiten</h3>
-          <div class="process__more"><ul class="fact__bullets"><li>Schadenaufnahme und persönliche Beratung – vor Ort in Dülmen oder vorab per Foto</li><li>Karosserieinstandsetzung für alle Marken und Modelle</li></ul>
-          <a class="process__link" href="karosseriebau.html">Mehr zum<br class="br-desk"> Karosseriebau</a></div>
+      </article>
+      <article class="lk">
+        <div class="lk__img"><span class="wm" aria-hidden="true"></span><picture><source type="image/webp" srcset="assets/img/184-hub-caravan-riss-600.webp 600w, assets/img/184-hub-caravan-riss-1200.webp 1200w, assets/img/184-hub-caravan-riss-1600.webp 1600w, assets/img/184-hub-caravan-riss-2400.webp 2400w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 45vw, 300px"><img src="assets/img/184-hub-caravan-riss-600.jpg" srcset="assets/img/184-hub-caravan-riss-600.jpg 600w, assets/img/184-hub-caravan-riss-1200.jpg 1200w, assets/img/184-hub-caravan-riss-1600.jpg 1600w, assets/img/184-hub-caravan-riss-2400.jpg 2400w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 45vw, 300px" width="600" height="800" loading="lazy" decoding="async" alt="Schadenstelle am Heck eines Caravans"></picture></div>
+        <div class="lk__body"><img class="lk__mark" src="assets/img/il-symbol.svg" width="44" height="25" alt="" aria-hidden="true">
+          <h3><span class="lk__num" aria-hidden="true">2</span>Schaden&shy;kalkulation &amp; Gutachten</h3>
+          <div class="lk__rows"><p>Wir erfassen den Reparaturumfang und erstellen eine transparente und nachvollziehbare Kalkulation als Grundlage für die weitere Schadenabwicklung und Reparatur.</p><p>Ist ein Kfz-Gutachten erforderlich, unterstützen wir Sie bei der Organisation eines unabhängigen Sachverständigen und kümmern uns um die notwendigen Abstimmungen.</p></div>
         </div>
-      </li>
-      <li class="process__step">
-        <div class="process__media"><span class="wm" aria-hidden="true"></span><picture><source type="image/webp" srcset="assets/img/24-service-galerie-abklebung-600.webp 600w, assets/img/24-service-galerie-abklebung-1200.webp 1200w" sizes="(max-width: 640px) 112px, (max-width: 1100px) calc((100vw - 50px) / 2), 290px"><img src="assets/img/24-service-galerie-abklebung-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Abgeklebtes Fahrzeug, Detailansicht"></picture></div>
-        <div class="process__body"><img class="process__mark" src="assets/img/il-symbol-hell.svg" width="44" height="25" alt="" aria-hidden="true">
-          <h3>Lackierung</h3>
-          <div class="process__more"><ul class="fact__bullets"><li>Sorgfältige Vorarbeiten: Schleifen, Spachteln, Grundieren und Abkleben</li><li>Präzise Farbtonbestimmung mittels digitaler Farbmessung</li><li>Individuelle Farbanmischung passend zum Originallack</li><li>Hochwertige Glasurit-Lacksysteme für einen langlebigen Lackaufbau</li><li>Nahtlose, optisch nicht erkennbare Lackübergänge</li><li>Abschließende Finish-Arbeiten</li></ul>
-          <a class="process__link" href="fahrzeuglackierung.html">Mehr zur<br class="br-desk"> Fahrzeuglackierung</a></div>
+      </article>
+      <article class="lk">
+        <div class="lk__img"><span class="wm" aria-hidden="true"></span><picture><source type="image/webp" srcset="assets/img/150-prozess-werkstatt-hell-600.webp 600w, assets/img/150-prozess-werkstatt-hell-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 45vw, 300px"><img src="assets/img/150-prozess-werkstatt-hell-600.jpg" srcset="assets/img/150-prozess-werkstatt-hell-600.jpg 600w, assets/img/150-prozess-werkstatt-hell-1200.jpg 1200w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 45vw, 300px" width="600" height="400" loading="lazy" decoding="async" alt="Helle Werkstatt mit Motor-Schnittmodell und Werkbänken"></picture></div>
+        <div class="lk__body"><img class="lk__mark" src="assets/img/il-symbol.svg" width="44" height="25" alt="" aria-hidden="true">
+          <h3><span class="lk__num" aria-hidden="true">3</span>Versicherungs&shy;abwicklung</h3>
+          <div class="lk__rows"><p>Wir stimmen uns direkt mit Ihrer Versicherung ab und übernehmen die komplette Abwicklung aus einer Hand. Bei Haftpflichtschäden rechnen wir direkt mit der gegnerischen Versicherung ab. Sie haben dabei einen persönlichen Ansprechpartner – und für die Zeit der Reparatur stellen wir Ihnen nach Verfügbarkeit einen Ersatzwagen.</p></div>
         </div>
-      </li>
-      <li class="process__step">
-        <div class="process__media"><span class="wm" aria-hidden="true"></span><picture><source type="image/webp" srcset="assets/img/179-hub-team-firmenwagen-600.webp 600w, assets/img/179-hub-team-firmenwagen-1200.webp 1200w, assets/img/179-hub-team-firmenwagen-1600.webp 1600w, assets/img/179-hub-team-firmenwagen-2400.webp 2400w" sizes="(max-width: 640px) 112px, (max-width: 1100px) calc((100vw - 50px) / 2), 290px"><img src="assets/img/179-hub-team-firmenwagen-600.jpg" srcset="assets/img/179-hub-team-firmenwagen-600.jpg 600w, assets/img/179-hub-team-firmenwagen-1200.jpg 1200w, assets/img/179-hub-team-firmenwagen-1600.jpg 1600w, assets/img/179-hub-team-firmenwagen-2400.jpg 2400w" sizes="(max-width: 640px) 112px, (max-width: 1100px) calc((100vw - 50px) / 2), 290px" width="600" height="519" loading="lazy" decoding="async" alt="Eszter Gerlach-Igelbrink und Marko Igelbrink vor dem Firmenwagen"></picture></div>
-        <div class="process__body"><img class="process__mark" src="assets/img/il-symbol-hell.svg" width="44" height="25" alt="" aria-hidden="true">
-          <h3>Übergabe</h3>
-          <div class="process__more"><ul class="fact__bullets"><li>Sorgfältige Qualitätskontrolle vor der Rückgabe</li><li>Übergabe mit Erklärung der durchgeführten Reparaturen auf Wunsch</li><li>Auf Wunsch bringen wir Ihr Fahrzeug zurück</li></ul></div>
+      </article>
+      <article class="lk">
+        <div class="lk__img"><span class="wm" aria-hidden="true"></span><picture><source type="image/webp" srcset="assets/img/212-hub-unfall-karosserie-weit-600.webp 600w, assets/img/212-hub-unfall-karosserie-weit-1200.webp 1200w, assets/img/212-hub-unfall-karosserie-weit-1600.webp 1600w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 45vw, 300px"><img src="assets/img/212-hub-unfall-karosserie-weit-600.jpg" srcset="assets/img/212-hub-unfall-karosserie-weit-600.jpg 600w, assets/img/212-hub-unfall-karosserie-weit-1200.jpg 1200w, assets/img/212-hub-unfall-karosserie-weit-1600.jpg 1600w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 45vw, 300px" width="600" height="800" loading="lazy" decoding="async" alt="Ausbeulen einer Seitenwand im Karosseriebereich"></picture></div>
+        <div class="lk__body"><img class="lk__mark" src="assets/img/il-symbol.svg" width="44" height="25" alt="" aria-hidden="true">
+          <h3><span class="lk__num" aria-hidden="true">4</span>Karosserie- und Lackierarbeiten</h3>
+          <div class="lk__rows"><p>In unserer eigenen Werkstatt kümmern wir uns um die fachgerechte Instandsetzung Ihres Fahrzeugs. Mit modernster Werkstatttechnik, hochwertigen Glasurit-Lacksystemen, Originalersatzteilen und handwerklicher Präzision sorgen wir für erstklassige Reparaturergebnisse.</p><p>Wir reparieren Fahrzeuge aller Marken und Modelle.</p></div>
+          <div class="lk__actions"><a class="lk__more" href="karosseriebau.html">Mehr zum Karosseriebau</a><a class="lk__more" href="fahrzeuglackierung.html">Mehr zur Fahrzeuglackierung</a></div>
         </div>
-      </li>
-    </ol>
+      </article>
+      <article class="lk">
+        <div class="lk__img"><span class="wm" aria-hidden="true"></span><picture><source type="image/webp" srcset="assets/img/179-hub-team-firmenwagen-600.webp 600w, assets/img/179-hub-team-firmenwagen-1200.webp 1200w, assets/img/179-hub-team-firmenwagen-1600.webp 1600w, assets/img/179-hub-team-firmenwagen-2400.webp 2400w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 45vw, 300px"><img src="assets/img/179-hub-team-firmenwagen-600.jpg" srcset="assets/img/179-hub-team-firmenwagen-600.jpg 600w, assets/img/179-hub-team-firmenwagen-1200.jpg 1200w, assets/img/179-hub-team-firmenwagen-1600.jpg 1600w, assets/img/179-hub-team-firmenwagen-2400.jpg 2400w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 45vw, 300px" width="600" height="519" loading="lazy" decoding="async" alt="Eszter Gerlach-Igelbrink und Marko Igelbrink vor dem Firmenwagen"></picture></div>
+        <div class="lk__body"><img class="lk__mark" src="assets/img/il-symbol.svg" width="44" height="25" alt="" aria-hidden="true">
+          <h3><span class="lk__num" aria-hidden="true">5</span>Qualitäts&shy;kontrolle &amp; Übergabe</h3>
+          <div class="lk__rows"><p>Bevor Sie Ihr Fahrzeug zurückerhalten, prüfen wir unsere Arbeit sorgfältig. Nach der abschließenden Kontrolle übergeben wir Ihnen Ihr Fahrzeug und erläutern Ihnen auf Wunsch die durchgeführten Reparaturen.</p><p>Auf Wunsch bringen wir Ihr Fahrzeug auch zu Ihnen zurück.</p></div>
+        </div>
+      </article>
+    </div>
     <div class="process__cta">
       <button class="btn" type="button" data-open-contact data-anliegen="unfall" aria-haspopup="dialog" aria-controls="kontaktformular">Schaden melden</button>
       <a class="btn btn--glass-light" href="tel:+4925947843823" aria-label="Anrufen: 02594 7843823">Anrufen</a>
@@ -493,6 +499,6 @@
 <!-- /DIALOG -->
 
 
-<script src="js/main.js?v=202612090330" defer></script>
+<script src="js/main.js?v=202612101710" defer></script>
 </body>
 </html>
