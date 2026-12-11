@@ -2,6 +2,7 @@
 screenshots/
 bilder-originale/
 *.md
+!DESIGN.md
 components.html
 entwurf-v2-referenz.html
 entwurf-v3-referenz.html
