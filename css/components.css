@@ -2007,3 +2007,13 @@ html.is-scrolled:has(.page-glow)::before{opacity:1}
 .lk-list--steps .lk__rows{font-size:.92rem;line-height:1.6}
 .lk-list--steps .lk__rows a{color:var(--accent-strong)}
 .lk-list--steps .lk__actions{gap:6px 18px}
+
+/* Runde 33: Bilderreihe unter Fließtext (Wohnmobil, Kunststoffreparatur) */
+.hbc--after-prose{margin-top:clamp(24px,3vw,36px)}
+
+/* Runde 34 (Jonathan 13.12.): „rauszoomen“ – Bild nicht mehr über die ganze Kachelhöhe beschnitten, sondern oben als 4:3-Fläche
+   (zeigt die ganze Bildbreite), darunter Navy hinter der Glas-Kachel. Startseite: Schwerpunkte Karosserie/Wohnmobil/Classic Cars,
+   Weitere Leistungen Smart Repair/Autoglas, „Unfall gehabt?“ Karten 1, 2, 4, 5 (Karte 3 bewusst unverändert). */
+.svc__img.svc__img--weit{bottom:auto;height:auto;aspect-ratio:4/3}
+.process--glass .process__media.process__media--weit{bottom:auto;aspect-ratio:4/3}
+.process--glass .process__media--weit img[src*="211-hub"]{object-position:50% 45%}

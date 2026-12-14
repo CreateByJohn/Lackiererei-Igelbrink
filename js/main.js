@@ -1001,7 +1001,7 @@
    NUMMER HIER EINTRAGEN – Schreibweise egal („0176 12345678“, „+49 176 1234 5678“, „4917612345678“); vorher von Ali bestätigen lassen.
    Eigener Begrüßungstext je Link mit data-wa-text="…". Solange die Nummer leer ist: kein Link, kurzer Hinweis „Nummer folgt“. */
 (function () {
-  var WA_NUMMER = '';
+  var WA_NUMMER = '017645875781';   // Runde 33: Esthers Notiz V.6
   var WA_TEXT = 'Hallo Lackiertechnik Igelbrink, ich habe eine Frage zu meinem Fahrzeug:';
   function norm(n) {
     var d = String(n || '').replace(/[^0-9+]/g, '');
