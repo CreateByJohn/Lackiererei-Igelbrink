@@ -1,8 +1,8 @@
 /* Reset, Typografie, Layout-Grundlagen */
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);
-  overscroll-behavior-y:none}   /* Runde 13b: kein „Gummiband“ am Seitenanfang/-ende, das hellen Hintergrund über dem Hero bzw. unter dem Footer zeigte */
+html{overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);
+  overscroll-behavior-y:none}   /* Runde 35: overflow-x:clip auch am Wurzelelement – bei „Bewegung reduzieren“ zoomte Kontakt mobil sonst minimal heraus. Runde 13b: kein „Gummiband“ am Seitenanfang/-ende, das hellen Hintergrund über dem Hero bzw. unter dem Footer zeigte */
 
 /* Dezente Scrollbar (Runde 10): Mit Maus/Trackpad (hover + pointer:fine) wird der Seiten-Scrollbalken ausgeblendet und durch einen
    schmalen, über der Seite schwebenden Daumen ersetzt (.sbar, js/main.js „Scrollbalken“): kein eigener Streifen mehr am Rand, der
